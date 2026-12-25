@@ -2,177 +2,140 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
-const WELI_LOGO = "/images/logo/Logo%20WELI%20_%20investir%20et%20grandir%20ensemble1.png";
+const LOGO = "/images/logo/Logo%20WELI%20_%20investir%20et%20grandir%20ensemble1.png";
 
-function WeliLogo({ className = "" }) {
-  return <img className={className} src={WELI_LOGO} alt="WELI — Investir et grandir ensemble" />;
+function Logo({ className = "" }) {
+  return <img className={className} src={LOGO} alt="WELI — Investir et grandir ensemble" />;
 }
 
-function SplashScreen() {
-  return (
-    <section className="splash" aria-label="Ouverture de WELI">
-      <WeliLogo className="splash-logo" />
-      <div className="splash-loader" aria-hidden="true"><span /></div>
-    </section>
-  );
+function Splash() {
+  return <div className="splash"><Logo className="splash-logo" /><span className="splash-line" /></div>;
 }
 
-const projects = [
+const sectors = [
   {
-    id: "boutique",
+    id: "commerce",
     category: "COMMERCE DE PROXIMITÉ",
     title: "Approvisionnement boutique",
-    description: "Constitution d'un stock de produits de consommation courante pour une activité commerciale.",
-    image: "https://images.unsplash.com/photo-1604718529738-6b7c4f2c9c8b?auto=format&fit=crop&w=1000&q=85",
-    tag: "Boutique",
-    tone: "green"
+    description: "Des produits de consommation courante destinés aux commerces de proximité.",
+    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85",
+    label: "Boutique",
+    icon: "↗"
   },
   {
     id: "hygiene",
     category: "PRODUITS ESSENTIELS",
     title: "Produits d'hygiène",
-    description: "Achat groupé de références d'hygiène destinées à la revente dans les commerces locaux.",
-    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85",
-    tag: "Hygiène",
-    tone: "blue"
+    description: "Des achats groupés de références utiles au quotidien.",
+    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1100&q=85",
+    label: "Hygiène",
+    icon: "✳"
   },
   {
     id: "boissons",
     category: "DISTRIBUTION LOCALE",
-    title: "Boissons & maquis",
-    description: "Approvisionnement en boissons pour répondre aux besoins des points de vente de proximité.",
-    image: "https://images.unsplash.com/photo- bebida?auto=format&fit=crop&w=1000&q=85",
-    tag: "Boissons",
-    tone: "orange"
+    title: "Boissons & restauration",
+    description: "L'approvisionnement de points de vente et d'activités de restauration.",
+    image: "https://images.unsplash.com/photo-1532634896-26909d0d4b8b?auto=format&fit=crop&w=1100&q=85",
+    label: "Boissons",
+    icon: "◒"
   }
 ];
 
 const steps = [
-  ["01", "Découvrir", "Consulter l'objectif, le budget, la durée et les conditions de l'opération."],
-  ["02", "Choisir", "Décider librement après lecture des informations et des risques."],
-  ["03", "Suivre", "Retrouver les étapes, les justificatifs et les mises à jour publiées."],
-  ["04", "Voir le bilan", "Consulter les résultats réels et le relevé final de l'opération."]
+  ["01", "Explorez", "Découvrez les projets et lisez leurs informations essentielles."],
+  ["02", "Comprenez", "Examinez le budget, la durée, les conditions et les risques."],
+  ["03", "Participez", "Choisissez librement si une opération vous convient."],
+  ["04", "Suivez", "Consultez les preuves, les étapes et le bilan final."]
 ];
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-
+  const [splash, setSplash] = useState(true);
+  const [menu, setMenu] = useState(false);
   useEffect(() => {
-    const timeout = window.setTimeout(() => setShowSplash(false), 1600);
-    return () => window.clearTimeout(timeout);
+    const timer = window.setTimeout(() => setSplash(false), 1450);
+    return () => window.clearTimeout(timer);
   }, []);
+  const close = () => setMenu(false);
 
-  const closeMenu = () => setMenuOpen(false);
+  return <>
+    {splash && <Splash />}
+    <div className="page" id="top">
+      <header className="header">
+        <a href="#top" className="brand" onClick={close}><Logo className="logo" /></a>
+        <button className="menu-button" aria-label="Ouvrir le menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><i></i><i></i><i></i></button>
+        <nav className={menu ? "nav nav-open" : "nav"}>
+          <a href="#opportunites" onClick={close}>Opportunités</a>
+          <a href="#fonctionnement" onClick={close}>Comment ça marche</a>
+          <a href="#securite" onClick={close}>Transparence</a>
+          <a className="login" href="#espace" onClick={close}>Se connecter</a>
+          <a className="nav-cta" href="#espace" onClick={close}>Créer un compte <span>↗</span></a>
+        </nav>
+      </header>
 
-  return (
-    <>
-      {showSplash && <SplashScreen />}
-      <main className="site-shell">
-        <header className="site-header">
-          <a className="brand-link" href="#accueil" aria-label="WELI, accueil" onClick={closeMenu}>
-            <WeliLogo className="header-logo" />
-          </a>
-          <button className="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-            <span /><span /><span />
-          </button>
-          <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navigation principale">
-            <a href="#projets" onClick={closeMenu}>Les projets</a>
-            <a href="#concept" onClick={closeMenu}>Le concept</a>
-            <a href="#fonctionnement" onClick={closeMenu}>Comment ça marche</a>
-            <a className="nav-login" href="#acces" onClick={closeMenu}>Connexion</a>
-            <a className="nav-cta" href="#acces" onClick={closeMenu}>Créer un compte <span>→</span></a>
-          </nav>
-        </header>
-
-        <section className="home-hero" id="accueil">
+      <main>
+        <section className="hero">
           <div className="hero-copy">
-            <span className="eyebrow"><span className="eyebrow-dot" /> LA FORCE DU COLLECTIF</span>
-            <h1>Vos contributions font grandir <em>des projets concrets.</em></h1>
-            <p className="hero-lead">Avec WELI, découvrez des opérations commerciales collectives, comprenez leurs conditions et suivez chaque étape en toute transparence.</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#projets">Découvrir les projets <span aria-hidden="true">→</span></a>
-              <a className="button button-secondary" href="#concept">Comprendre WELI</a>
+            <div className="kicker"><span></span> LE FINANCEMENT COLLECTIF, PLUS LISIBLE</div>
+            <h1>Ensemble, donnons vie à des <em>projets concrets.</em></h1>
+            <p>Découvrez des opérations commerciales, comprenez leurs objectifs et suivez leur évolution. Avec WELI, chaque décision commence par une information claire.</p>
+            <div className="hero-buttons">
+              <a className="btn btn-green" href="#opportunites">Découvrir les opportunités <b>↗</b></a>
+              <a className="btn btn-outline" href="#fonctionnement">Comment fonctionne WELI</a>
             </div>
-            <div className="hero-note"><span className="note-check">✓</span> Vous consultez les informations avant toute décision.</div>
+            <div className="hero-footnote"><span className="check">✓</span> Aucune promesse de rendement : les risques sont présentés avant toute participation.</div>
           </div>
-
-          <div className="hero-showcase" aria-label="Aperçu de la participation collective">
-            <div className="showcase-glow" />
-            <div className="showcase-card showcase-main">
-              <div className="showcase-photo">
-                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Produits frais présentés dans un commerce" />
-                <span className="photo-label">PROJET COMMERCIAL</span>
-              </div>
-              <div className="showcase-info">
-                <span className="tiny-label">L'ESPRIT WELI</span>
-                <strong>Un objectif partagé.</strong>
-                <p>Des étapes visibles, des informations accessibles.</p>
-              </div>
+          <div className="hero-art">
+            <div className="art-backdrop"></div>
+            <div className="art-topline"><span>WELI · PARTICIPATION COLLECTIVE</span><span className="live-dot">APERÇU</span></div>
+            <div className="feature-project">
+              <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85" alt="Étal de produits dans un commerce" />
+              <div className="feature-overlay"></div>
+              <div className="feature-caption"><span>SECTEUR · COMMERCE</span><strong>Faire grandir les commerces locaux.</strong></div>
             </div>
-            <div className="floating-note note-top"><span className="floating-icon green">✓</span><span><strong>Suivi clair</strong><small>Étape par étape</small></span></div>
-            <div className="floating-note note-bottom"><span className="floating-icon orange">↗</span><span><strong>Action collective</strong><small>Chacun comprend le projet</small></span></div>
-            <div className="showcase-orbit orbit-a" />
-            <div className="showcase-orbit orbit-b" />
+            <div className="floating-stat stat-one"><span className="stat-icon">↗</span><div><small>OBJECTIF DU PROJET</small><strong>Défini et documenté</strong></div></div>
+            <div className="floating-stat stat-two"><span className="stat-icon orange">◎</span><div><small>SUIVI DES ÉTAPES</small><strong>Du début au bilan</strong></div></div>
+            <div className="art-bottom"><span>Une démarche collective</span><span className="art-bars"><i></i><i></i><i></i><i></i><i></i></span></div>
           </div>
         </section>
 
-        <section className="quick-values" aria-label="Engagements WELI">
-          <div><span className="value-mark">01</span><span><strong>Informations claires</strong><small>Conditions présentées à l'avance</small></span></div>
-          <div><span className="value-mark">02</span><span><strong>Suivi documenté</strong><small>Étapes et justificatifs publiés</small></span></div>
-          <div><span className="value-mark">03</span><span><strong>Bilan réel</strong><small>Résultats constatés, sans promesse</small></span></div>
+        <section className="trust-row">
+          <div><span className="trust-number">01</span><p><strong>Des projets identifiés</strong><small>Une activité et un objectif expliqués</small></p></div>
+          <div><span className="trust-number">02</span><p><strong>Des informations accessibles</strong><small>Budget, durée, frais et conditions</small></p></div>
+          <div><span className="trust-number">03</span><p><strong>Un suivi consultable</strong><small>Étapes, justificatifs et bilan</small></p></div>
         </section>
 
-        <section className="content-section projects-section" id="projets">
-          <div className="section-topline">
-            <div><span className="eyebrow">DÉCOUVRIR LES UNIVERS WELI</span><h2>Des projets ancrés dans <em>le commerce local.</em></h2></div>
-            <p>Voici les domaines d'activité envisagés. Les fiches ne constituent pas des offres ouvertes à la participation.</p>
+        <section className="opportunities section" id="opportunites">
+          <div className="section-head">
+            <div><span className="section-kicker">LES UNIVERS WELI</span><h2>Des opportunités à découvrir.<br/><em>Des décisions à comprendre.</em></h2></div>
+            <p>Explorez les secteurs envisagés par WELI. Les cartes ci-dessous présentent les domaines d'activité, pas des collectes actuellement ouvertes.</p>
           </div>
-          <div className="project-grid">
-            <article className="project-card">
-              <div className="project-image"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="Étal de produits alimentaires et de consommation" /><span className="project-tag">Boutique</span></div>
-              <div className="project-body"><span className="project-category">COMMERCE DE PROXIMITÉ</span><h3>Approvisionnement boutique</h3><p>Constitution d'un stock de produits courants destiné à une activité de revente.</p><a href="#concept" className="text-link">Comprendre le principe <span>→</span></a></div>
-            </article>
-            <article className="project-card">
-              <div className="project-image"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="Produits de soin et d'hygiène" /><span className="project-tag">Hygiène</span></div>
-              <div className="project-body"><span className="project-category">PRODUITS ESSENTIELS</span><h3>Produits d'hygiène</h3><p>Achat groupé de références d'hygiène destinées aux commerces de proximité.</p><a href="#concept" className="text-link">Comprendre le principe <span>→</span></a></div>
-            </article>
-            <article className="project-card">
-              <div className="project-image"><img src="https://images.unsplash.com/photo-1532634896-26909d0d4b8b?auto=format&fit=crop&w=1000&q=85" alt="Bouteilles de boissons présentées sur un comptoir" /><span className="project-tag">Boissons</span></div>
-              <div className="project-body"><span className="project-category">DISTRIBUTION LOCALE</span><h3>Boissons & restauration</h3><p>Approvisionnement de points de vente et activités de restauration de proximité.</p><a href="#concept" className="text-link">Comprendre le principe <span>→</span></a></div>
-            </article>
+          <div className="sector-grid">
+            {sectors.map((sector, index) => <article className="sector-card" key={sector.id}>
+              <div className="sector-image"><img src={sector.image} alt={sector.title}/><span className="sector-label">{sector.label}</span><span className="sector-index">0{index + 1}</span></div>
+              <div className="sector-content"><span className="sector-category">{sector.category}</span><h3>{sector.title}</h3><p>{sector.description}</p><a href="#fonctionnement">Découvrir le fonctionnement <b>↗</b></a></div>
+            </article>)}
           </div>
-          <p className="projects-disclaimer">Les images sont illustratives. Une opération ne pourra être présentée comme disponible qu'après publication de sa fiche complète, de ses conditions et de ses risques.</p>
+          <div className="demo-note"><span>i</span><p><strong>À propos de ces exemples</strong> — Les visuels sont illustratifs. Aucun montant collecté, rendement ou disponibilité n'est affiché sans données réelles validées.</p></div>
         </section>
 
-        <section className="concept-band" id="concept">
-          <div className="concept-copy"><span className="eyebrow">LE CONCEPT WELI</span><h2>Comprendre avant de participer.</h2><p>WELI organise la participation collective autour d'opérations commerciales identifiées. Chaque fiche doit permettre de comprendre l'activité, le montant recherché, la durée prévue, les frais éventuels et les risques associés.</p><a className="button button-primary" href="#fonctionnement">Voir les étapes <span>→</span></a></div>
-          <div className="concept-points">
-            <div><span className="point-icon">⌕</span><span><strong>Une fiche détaillée</strong><small>Objectif, budget, durée et conditions.</small></span></div>
-            <div><span className="point-icon">▤</span><span><strong>Des preuves consultables</strong><small>Documents et mises à jour de l'opération.</small></span></div>
-            <div><span className="point-icon">◷</span><span><strong>Un bilan transparent</strong><small>Résultats réels, gains éventuels et frais.</small></span></div>
-          </div>
+        <section className="how section" id="fonctionnement">
+          <div className="how-intro"><span className="section-kicker">LE PARCOURS WELI</span><h2>Une démarche simple.<br/><em>Une information complète.</em></h2><p>Avant de prendre part à une opération, chacun doit pouvoir comprendre ce qui est financé, comment le suivi est effectué et quels risques existent.</p><a href="#securite" className="under-link">Nos engagements de transparence <b>↗</b></a></div>
+          <div className="step-list">{steps.map(([n, title, desc]) => <div className="step" key={n}><span className="step-no">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="step-arrow">↗</span></div>)}</div>
         </section>
 
-        <section className="content-section process-section" id="fonctionnement">
-          <div className="section-heading"><span className="eyebrow">COMMENT ÇA MARCHE</span><h2>Un parcours simple, <em>sans zone d'ombre.</em></h2><p>Chaque étape doit être compréhensible et vérifiable avant, pendant et après l'opération.</p></div>
-          <div className="steps-grid">
-            {steps.map(([number, title, text]) => <article className="step-card" key={number}><span className="step-number">{number}</span><h3>{title}</h3><p>{text}</p></article>)}
-          </div>
+        <section className="transparency" id="securite">
+          <div className="transparency-mark">W.</div>
+          <div className="transparency-copy"><span className="section-kicker">LA TRANSPARENCE AVANT TOUT</span><h2>Vous devez savoir où vous mettez les pieds.</h2><p>Les opérations WELI devront présenter leurs objectifs, leurs conditions, les frais éventuels, les justificatifs disponibles et les risques. Les résultats commerciaux ne sont jamais garantis : un gain éventuel dépend des résultats réels et une perte ou un retard reste possible.</p></div>
+          <div className="transparency-points"><div><b>✓</b> Conditions consultables</div><div><b>✓</b> Suivi des opérations</div><div><b>✓</b> Bilan et résultats réels</div></div>
         </section>
 
-        <section className="risk-note"><span className="risk-symbol">i</span><div><strong>La participation comporte des risques.</strong><p>Les résultats commerciaux ne sont pas garantis. Un gain éventuel dépend des résultats réels de l'opération ; une perte ou un retard reste possible. Les conditions complètes devront être consultées avant toute participation.</p></div></section>
-
-        <section className="closing-cta" id="acces"><div><span className="eyebrow">BIENTÔT SUR WELI</span><h2>Le collectif commence par une bonne information.</h2><p>L'espace membre et les opérations seront accessibles après leur mise en service.</p></div><a className="button button-light" href="#projets">Explorer les projets <span>→</span></a></section>
-
-        <footer className="site-footer">
-          <a className="footer-brand" href="#accueil"><WeliLogo className="footer-logo" /></a>
-          <p>Investir ensemble. Grandir ensemble.</p>
-          <small>© {new Date().getFullYear()} WELI. Tous droits réservés.</small>
-        </footer>
+        <section className="join" id="espace"><div><span className="section-kicker">BIENTÔT DISPONIBLE</span><h2>Le collectif commence par une bonne décision.</h2><p>L'espace membre et les opérations seront accessibles après leur mise en service.</p></div><a href="#top" className="btn btn-white">Revenir à l'accueil <b>↑</b></a></section>
       </main>
-    </>
-  );
+
+      <footer className="footer"><a href="#top"><Logo className="footer-logo"/></a><span>Investir ensemble. Grandir ensemble.</span><small>© {new Date().getFullYear()} WELI · Tous droits réservés</small></footer>
+    </div>
+  </>;
 }
 
 createRoot(document.getElementById("root")).render(<App />);
