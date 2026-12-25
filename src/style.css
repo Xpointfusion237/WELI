@@ -102,6 +102,3 @@ footer{max-width:1240px;border-top:1px solid #edf0ed;min-height:90px}
 .visual-caption{font-size:10px;letter-spacing:.2px;text-align:center;color:#e2f4ee}
 @media(max-width:640px){.hero-logo-plate{width:230px;min-height:112px;padding:18px 15px}.hero-logo-plate img{max-width:195px}}
 
-/* Hero sans le panneau visuel : texte recentré dans l'espace disponible */
-.hero-weli{justify-content:flex-start}
-.hero-weli .hero-copy{width:100%;max-width:760px}
