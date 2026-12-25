@@ -48,7 +48,7 @@ function App(){
    <section className="how" id="fonctionnement"><div className="section-kicker">UN PARCOURS SIMPLE</div><h2>Comment fonctionne WELI ?</h2><p className="how-intro">Prenez le temps de comprendre chaque opportunité avant de décider.</p><div className="how-grid"><div><b>01</b><strong>Découvrez les projets</strong><p>Explorez les entreprises, leur activité, leurs objectifs et leurs besoins.</p></div><div><b>02</b><strong>Analysez les conditions</strong><p>Étudiez les documents, le montant, la durée et les risques associés.</p></div><div><b>03</b><strong>Participez et suivez</strong><p>Si vous décidez de participer, suivez les étapes et les résultats réels du projet.</p></div></div></section>
    <section className="final-cta"><div><span>WELI · INVESTIR ENSEMBLE</span><h2>Et si votre prochaine décision faisait grandir un projet ?</h2><p>Explorez les opportunités et découvrez une autre façon de soutenir l’économie réelle.</p></div><a href="#opportunites">Explorer les projets <span>→</span></a></section>
   </main>
-  <footer id="contact"><Logo/><span>Investir ensemble. Grandir ensemble.</span><div className="footer-links"><a href="#apropos">À propos</a><a href="#fonctionnement">Fonctionnement</a><a href="mailto:contact@weli.ci">Contact</a></div><small>© {new Date().getFullYear()} WELI · Côte d’Ivoire</small></footer>
+  <footer id="contact"><Logo/><span>Investir ensemble. Grandir ensemble.</span><div className="footer-links"><a href="#apropos">À propos</a><a href="#fonctionnement">Fonctionnement</a><a href="#contact">Contact</a></div><small>© {new Date().getFullYear()} WELI · Côte d’Ivoire</small></footer>
  </div>
 }
 createRoot(document.getElementById("root")).render(<App/>);
