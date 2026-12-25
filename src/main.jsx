@@ -12,7 +12,7 @@ const projects = [
   {name:"Stock de gaz domestique", sector:"Gaz", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"300 000 F", duration:"14 jours", image:"https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&q=85", desc:"Opération d’approvisionnement en bouteilles de gaz."},
   {name:"Épicerie de quartier", sector:"Boutique", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"100 000 F", duration:"10 jours", image:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=900&q=85", desc:"Renouvellement d’un stock de produits alimentaires."},
   {name:"Produits d’entretien", sector:"Hygiène", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"50 000 F", duration:"7 jours", image:"https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=900&q=85", desc:"Produits d’entretien et d’usage quotidien."},
-  {name:"Ravitaillement boissons", sector:"Boissons", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"150 000 F", duration:"7 jours", image:"https://images.unsplash.com/photo- bebida?auto=format&fit=crop&w=900&q=85", desc:"Préparation d’un stock de boissons pour point de vente."}
+  {name:"Ravitaillement boissons", sector:"Boissons", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"150 000 F", duration:"7 jours", image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85", desc:"Préparation d’un stock de boissons pour point de vente."}
 ];
 
 function Logo(){return <img className="logo" src={LOGO} alt="WELI"/>}
