@@ -176,3 +176,11 @@ footer{max-width:1240px;border-top:1px solid #edf0ed;min-height:90px}
     background-size:cover;
   }
 }
+
+
+/* Éclaircir légèrement le logo utilisé en fond du bandeau */
+.hero-weli{
+  background-image:
+    linear-gradient(90deg,rgba(0,35,33,.68) 0%,rgba(0,47,43,.48) 48%,rgba(0,42,39,.22) 100%),
+    url("/images/logo/Logo%20WELI%20_%20investir%20et%20grandir%20ensemble1.png");
+}
