@@ -2,26 +2,16 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
-function WeliSymbol() {
-  return (
-    <svg className="weli-symbol" viewBox="0 0 100 100" role="img" aria-label="Symbole WELI">
-      <path d="M50 50 L25 24 M50 50 L75 24 M50 50 L50 82" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
-      <circle cx="25" cy="24" r="13" fill="#35B84A" />
-      <circle cx="75" cy="24" r="13" fill="#F29123" />
-      <circle cx="50" cy="82" r="13" fill="#102B50" />
-      <circle cx="50" cy="50" r="13" fill="#102B50" />
-    </svg>
-  );
+const WELI_LOGO = "/images/logo/Logo%20WELI%20_%20investir%20et%20grandir%20ensemble1.png";
+
+function WeliLogo({ className = "" }) {
+  return <img className={className} src={WELI_LOGO} alt="WELI — Investir et grandir ensemble" />;
 }
 
 function SplashScreen() {
   return (
     <section className="splash" aria-label="Ouverture de WELI">
-      <div className="splash-brand">
-        <WeliSymbol />
-        <span>WELI</span>
-      </div>
-      <p className="splash-tagline">Investir ensemble.<br /><strong>Grandir ensemble.</strong></p>
+      <WeliLogo className="splash-logo" />
       <div className="splash-loader" aria-hidden="true"><span /></div>
     </section>
   );
@@ -39,7 +29,7 @@ function App() {
     <>
       {showSplash && <SplashScreen />}
       <main className="page">
-        <header className="brand"><WeliSymbol /><strong>WELI</strong></header>
+        <header className="brand"><WeliLogo className="header-logo" /></header>
         <section className="hero">
           <span className="eyebrow">LA PARTICIPATION COLLECTIVE</span>
           <h1>Investir ensemble.<br /><em>Grandir ensemble.</em></h1>
