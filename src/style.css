@@ -114,4 +114,4 @@ footer{max-width:1240px;border-top:1px solid #edf0ed;min-height:90px}
 
 
 /* Logo à 500 px sur ordinateur */
-@media(min-width:641px){.hero-visual{width:50%;max-width:600px}.hero-brand-mark{width:min(90%,500px);max-height:250px}}
+@media(min-width:641px){.hero-visual{width:50%;max-width:700px}.hero-brand-mark{width:min(90%,600px);max-height:300px}}
