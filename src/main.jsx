@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
@@ -30,7 +30,14 @@ function Logo(){return <img className="logo" src={LOGO} alt="WELI"/>}
 function ProjectCard({p}){return <article className="project-card"><div className="project-image"><img src={p.image} alt={p.name} loading="lazy" decoding="async"/><span className="image-status">Illustration</span></div><div className="project-body"><h3>{p.name}</h3><p className="project-desc">{p.desc}</p><div className="tags"><span className="tag tag-primary">{p.sector}</span><span className="tag tag-green">Exemple d’opération</span><span className="country">{p.flag} {p.country}</span></div><div className="raised-line"><strong>Statut</strong><b>Non ouvert</b></div><div className="progress"><span></span></div><div className="project-stats"><div><small>Budget indicatif</small><strong>{p.budget}</strong></div><div><small>Durée estimée</small><strong>{p.duration}</strong></div><div><small>Participants</small><strong>À définir</strong></div></div></div></article>}
 
 function App(){
- const [menu,setMenu]=useState(false),[query,setQuery]=useState(""),[sector,setSector]=useState("Tous");
+ const [menu,setMenu]=useState(false),[query,setQuery]=useState(""),[sector,setSector]=useState("Tous"),[showBackToTop,setShowBackToTop]=useState(false);
+ useEffect(()=>{
+  const updateVisibility=()=>setShowBackToTop(window.scrollY>350);
+  updateVisibility();
+  window.addEventListener("scroll",updateVisibility,{passive:true});
+  return ()=>window.removeEventListener("scroll",updateVisibility);
+ },[]);
+ const backToTop=()=>window.scrollTo({top:0,behavior:"smooth"});
  const filtered=projects.filter(p=>(sector==="Tous"||p.sector===sector)&&(p.name+" "+p.desc+" "+p.sector).toLowerCase().includes(query.toLowerCase()));
  return <div className="page">
   <header className="header"><a href="#accueil" className="brand"><Logo/></a><button className="hamburger" onClick={()=>setMenu(!menu)} aria-label={menu?"Fermer le menu":"Ouvrir le menu"} aria-expanded={menu} aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" className={menu?"nav nav-open":"nav"}><a href="#accueil" onClick={()=>setMenu(false)}>Accueil</a><a href="#opportunites" onClick={()=>setMenu(false)}>Les projets</a><a href="#secteurs" onClick={()=>setMenu(false)}>Secteurs</a><a href="#fonctionnement" onClick={()=>setMenu(false)}>Comment ça marche</a><a href="#apropos" onClick={()=>setMenu(false)}>À propos</a><a className="login" href="#connexion" onClick={()=>setMenu(false)}>Connexion</a><a className="signup" href="#inscription" onClick={()=>setMenu(false)}>Rejoindre WELI</a></nav></header>
@@ -48,6 +55,7 @@ function App(){
    <section className="how" id="fonctionnement"><div className="section-kicker">UN PARCOURS SIMPLE</div><h2>Comment fonctionne WELI ?</h2><p className="how-intro">Prenez le temps de comprendre chaque opportunité avant de décider.</p><div className="how-grid"><div><b>01</b><strong>Découvrez les projets</strong><p>Explorez les entreprises, leur activité, leurs objectifs et leurs besoins.</p></div><div><b>02</b><strong>Analysez les conditions</strong><p>Étudiez les documents, le montant, la durée et les risques associés.</p></div><div><b>03</b><strong>Participez et suivez</strong><p>Si vous décidez de participer, suivez les étapes et les résultats réels du projet.</p></div></div></section>
    <section className="final-cta"><div><span>WELI · INVESTIR ENSEMBLE</span><h2>Et si votre prochaine décision faisait grandir un projet ?</h2><p>Explorez les opportunités et découvrez une autre façon de soutenir l’économie réelle.</p></div><a href="#opportunites">Explorer les projets <span>→</span></a></section>
   </main>
+  {showBackToTop&&<button className="back-to-top" type="button" onClick={backToTop} aria-label="Retour en haut de page" title="Retour en haut">↑</button>}
   <footer id="contact"><Logo/><span>Investir ensemble. Grandir ensemble.</span><div className="footer-links"><a href="#apropos">À propos</a><a href="#fonctionnement">Fonctionnement</a><a href="#opportunites">Les projets</a></div><small>© {new Date().getFullYear()} WELI · Côte d’Ivoire</small></footer>
  </div>
 }
