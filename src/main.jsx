@@ -1,141 +1,41 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
 const LOGO = "/images/logo/Logo%20WELI%20_%20investir%20et%20grandir%20ensemble1.png";
 
-function Logo({ className = "" }) {
-  return <img className={className} src={LOGO} alt="WELI — Investir et grandir ensemble" />;
-}
-
-function Splash() {
-  return <div className="splash"><Logo className="splash-logo" /><span className="splash-line" /></div>;
-}
-
-const sectors = [
-  {
-    id: "commerce",
-    category: "COMMERCE DE PROXIMITÉ",
-    title: "Approvisionnement boutique",
-    description: "Des produits de consommation courante destinés aux commerces de proximité.",
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85",
-    label: "Boutique",
-    icon: "↗"
-  },
-  {
-    id: "hygiene",
-    category: "PRODUITS ESSENTIELS",
-    title: "Produits d'hygiène",
-    description: "Des achats groupés de références utiles au quotidien.",
-    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1100&q=85",
-    label: "Hygiène",
-    icon: "✳"
-  },
-  {
-    id: "boissons",
-    category: "DISTRIBUTION LOCALE",
-    title: "Boissons & restauration",
-    description: "L'approvisionnement de points de vente et d'activités de restauration.",
-    image: "https://images.unsplash.com/photo-1532634896-26909d0d4b8b?auto=format&fit=crop&w=1100&q=85",
-    label: "Boissons",
-    icon: "◒"
-  }
+const projects = [
+  {name:"Approvisionnement boutique", sector:"Boutique", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"100 000 F", duration:"10 jours", image:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85", desc:"Produits de consommation courante pour commerce de proximité."},
+  {name:"Produits d’hygiène", sector:"Hygiène", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"50 000 F", duration:"7 jours", image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85", desc:"Approvisionnement groupé en produits d’hygiène essentiels."},
+  {name:"Boissons pour maquis", sector:"Boissons", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"150 000 F", duration:"7 jours", image:"https://images.unsplash.com/photo-1532634896-26909d0d4b8b?auto=format&fit=crop&w=900&q=85", desc:"Constitution d’un stock de boissons destiné à la revente."},
+  {name:"Approvisionnement restaurant", sector:"Restaurant", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"200 000 F", duration:"14 jours", image:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85", desc:"Achat groupé de matières premières pour restauration."},
+  {name:"Stock de gaz domestique", sector:"Gaz", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"300 000 F", duration:"14 jours", image:"https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&q=85", desc:"Opération d’approvisionnement en bouteilles de gaz."},
+  {name:"Épicerie de quartier", sector:"Boutique", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"100 000 F", duration:"10 jours", image:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=900&q=85", desc:"Renouvellement d’un stock de produits alimentaires."},
+  {name:"Produits d’entretien", sector:"Hygiène", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"50 000 F", duration:"7 jours", image:"https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=900&q=85", desc:"Produits d’entretien et d’usage quotidien."},
+  {name:"Ravitaillement boissons", sector:"Boissons", country:"Côte d’Ivoire", flag:"🇨🇮", budget:"150 000 F", duration:"7 jours", image:"https://images.unsplash.com/photo- bebida?auto=format&fit=crop&w=900&q=85", desc:"Préparation d’un stock de boissons pour point de vente."}
 ];
 
-const steps = [
-  ["01", "Explorez", "Découvrez les projets et lisez leurs informations essentielles."],
-  ["02", "Comprenez", "Examinez le budget, la durée, les conditions et les risques."],
-  ["03", "Participez", "Choisissez librement si une opération vous convient."],
-  ["04", "Suivez", "Consultez les preuves, les étapes et le bilan final."]
-];
+function Logo(){return <img className="logo" src={LOGO} alt="WELI"/>}
 
-function App() {
-  const [splash, setSplash] = useState(true);
-  const [menu, setMenu] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSplash(false), 1450);
-    return () => window.clearTimeout(timer);
-  }, []);
-  const close = () => setMenu(false);
+function HeroArt(){return <div className="money-art" aria-hidden="true"><div className="coin coin-a"></div><div className="coin coin-b"></div><div className="coin coin-c"></div><div className="coin coin-d"></div><div className="coin coin-e"></div><span className="arrow-up arrow-a">↑</span><span className="arrow-up arrow-b">↑</span><span className="arrow-up arrow-c">↑</span><i className="glow-dot dot-a"></i><i className="glow-dot dot-b"></i></div>}
 
-  return <>
-    {splash && <Splash />}
-    <div className="page" id="top">
-      <header className="header">
-        <a href="#top" className="brand" onClick={close}><Logo className="logo" /></a>
-        <button className="menu-button" aria-label="Ouvrir le menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><i></i><i></i><i></i></button>
-        <nav className={menu ? "nav nav-open" : "nav"}>
-          <a href="#opportunites" onClick={close}>Opportunités</a>
-          <a href="#fonctionnement" onClick={close}>Comment ça marche</a>
-          <a href="#securite" onClick={close}>Transparence</a>
-          <a className="login" href="#espace" onClick={close}>Se connecter</a>
-          <a className="nav-cta" href="#espace" onClick={close}>Créer un compte <span>↗</span></a>
-        </nav>
-      </header>
+function ProjectCard({p}){return <article className="project-card"><div className="project-image"><img src={p.image} alt={p.name}/><span className="image-status">En préparation</span></div><div className="project-body"><h3>{p.name}</h3><p className="project-desc">{p.desc}</p><div className="tags"><span className="tag tag-primary">{p.sector}</span><span className="tag tag-green">Participation collective</span><span className="country">{p.flag} {p.country}</span></div><div className="raised-line"><strong>Collecte</strong><b>Ouverture prochaine</b></div><div className="progress"><span></span></div><div className="project-stats"><div><small>Budget indicatif</small><strong>{p.budget}</strong></div><div><small>Durée estimée</small><strong>{p.duration}</strong></div><div><small>Participants</small><strong>À définir</strong></div></div></div></article>}
 
-      <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="kicker"><span></span> LE FINANCEMENT COLLECTIF, PLUS LISIBLE</div>
-            <h1>Ensemble, donnons vie à des <em>projets concrets.</em></h1>
-            <p>Découvrez des opérations commerciales, comprenez leurs objectifs et suivez leur évolution. Avec WELI, chaque décision commence par une information claire.</p>
-            <div className="hero-buttons">
-              <a className="btn btn-green" href="#opportunites">Découvrir les opportunités <b>↗</b></a>
-              <a className="btn btn-outline" href="#fonctionnement">Comment fonctionne WELI</a>
-            </div>
-            <div className="hero-footnote"><span className="check">✓</span> Aucune promesse de rendement : les risques sont présentés avant toute participation.</div>
-          </div>
-          <div className="hero-art">
-            <div className="art-backdrop"></div>
-            <div className="art-topline"><span>WELI · PARTICIPATION COLLECTIVE</span><span className="live-dot">APERÇU</span></div>
-            <div className="feature-project">
-              <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85" alt="Étal de produits dans un commerce" />
-              <div className="feature-overlay"></div>
-              <div className="feature-caption"><span>SECTEUR · COMMERCE</span><strong>Faire grandir les commerces locaux.</strong></div>
-            </div>
-            <div className="floating-stat stat-one"><span className="stat-icon">↗</span><div><small>OBJECTIF DU PROJET</small><strong>Défini et documenté</strong></div></div>
-            <div className="floating-stat stat-two"><span className="stat-icon orange">◎</span><div><small>SUIVI DES ÉTAPES</small><strong>Du début au bilan</strong></div></div>
-            <div className="art-bottom"><span>Une démarche collective</span><span className="art-bars"><i></i><i></i><i></i><i></i><i></i></span></div>
-          </div>
-        </section>
-
-        <section className="trust-row">
-          <div><span className="trust-number">01</span><p><strong>Des projets identifiés</strong><small>Une activité et un objectif expliqués</small></p></div>
-          <div><span className="trust-number">02</span><p><strong>Des informations accessibles</strong><small>Budget, durée, frais et conditions</small></p></div>
-          <div><span className="trust-number">03</span><p><strong>Un suivi consultable</strong><small>Étapes, justificatifs et bilan</small></p></div>
-        </section>
-
-        <section className="opportunities section" id="opportunites">
-          <div className="section-head">
-            <div><span className="section-kicker">LES UNIVERS WELI</span><h2>Des opportunités à découvrir.<br/><em>Des décisions à comprendre.</em></h2></div>
-            <p>Explorez les secteurs envisagés par WELI. Les cartes ci-dessous présentent les domaines d'activité, pas des collectes actuellement ouvertes.</p>
-          </div>
-          <div className="sector-grid">
-            {sectors.map((sector, index) => <article className="sector-card" key={sector.id}>
-              <div className="sector-image"><img src={sector.image} alt={sector.title}/><span className="sector-label">{sector.label}</span><span className="sector-index">0{index + 1}</span></div>
-              <div className="sector-content"><span className="sector-category">{sector.category}</span><h3>{sector.title}</h3><p>{sector.description}</p><a href="#fonctionnement">Découvrir le fonctionnement <b>↗</b></a></div>
-            </article>)}
-          </div>
-          <div className="demo-note"><span>i</span><p><strong>À propos de ces exemples</strong> — Les visuels sont illustratifs. Aucun montant collecté, rendement ou disponibilité n'est affiché sans données réelles validées.</p></div>
-        </section>
-
-        <section className="how section" id="fonctionnement">
-          <div className="how-intro"><span className="section-kicker">LE PARCOURS WELI</span><h2>Une démarche simple.<br/><em>Une information complète.</em></h2><p>Avant de prendre part à une opération, chacun doit pouvoir comprendre ce qui est financé, comment le suivi est effectué et quels risques existent.</p><a href="#securite" className="under-link">Nos engagements de transparence <b>↗</b></a></div>
-          <div className="step-list">{steps.map(([n, title, desc]) => <div className="step" key={n}><span className="step-no">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><span className="step-arrow">↗</span></div>)}</div>
-        </section>
-
-        <section className="transparency" id="securite">
-          <div className="transparency-mark">W.</div>
-          <div className="transparency-copy"><span className="section-kicker">LA TRANSPARENCE AVANT TOUT</span><h2>Vous devez savoir où vous mettez les pieds.</h2><p>Les opérations WELI devront présenter leurs objectifs, leurs conditions, les frais éventuels, les justificatifs disponibles et les risques. Les résultats commerciaux ne sont jamais garantis : un gain éventuel dépend des résultats réels et une perte ou un retard reste possible.</p></div>
-          <div className="transparency-points"><div><b>✓</b> Conditions consultables</div><div><b>✓</b> Suivi des opérations</div><div><b>✓</b> Bilan et résultats réels</div></div>
-        </section>
-
-        <section className="join" id="espace"><div><span className="section-kicker">BIENTÔT DISPONIBLE</span><h2>Le collectif commence par une bonne décision.</h2><p>L'espace membre et les opérations seront accessibles après leur mise en service.</p></div><a href="#top" className="btn btn-white">Revenir à l'accueil <b>↑</b></a></section>
-      </main>
-
-      <footer className="footer"><a href="#top"><Logo className="footer-logo"/></a><span>Investir ensemble. Grandir ensemble.</span><small>© {new Date().getFullYear()} WELI · Tous droits réservés</small></footer>
-    </div>
-  </>;
+function App(){
+ const [menu,setMenu]=useState(false),[query,setQuery]=useState(""),[sector,setSector]=useState("Tous");
+ const filtered=projects.filter(p=>(sector==="Tous"||p.sector===sector)&& (p.name+" "+p.desc+" "+p.sector).toLowerCase().includes(query.toLowerCase()));
+ return <div className="page">
+  <header className="header"><a href="#" className="brand"><Logo/></a><button className="hamburger" onClick={()=>setMenu(!menu)} aria-label="Ouvrir le menu"><span></span><span></span><span></span></button><nav className={menu?"nav nav-open":"nav"}><a href="#accueil" onClick={()=>setMenu(false)}>Accueil</a><a className="active" href="#opportunites" onClick={()=>setMenu(false)}>Investir</a><a href="#fonctionnement" onClick={()=>setMenu(false)}>Comment ça marche</a><a href="#apropos" onClick={()=>setMenu(false)}>À propos</a><a href="#contact" onClick={()=>setMenu(false)}>Nous contacter</a><a className="login" href="#connexion" onClick={()=>setMenu(false)}>Connexion</a><a className="signup" href="#inscription" onClick={()=>setMenu(false)}>Créer un compte</a></nav></header>
+  <main id="accueil">
+   <section className="hero"><div className="hero-copy"><h1>Investir ensemble,<br/>faire grandir le commerce local.</h1><p>Découvrez les opérations commerciales proposées sur WELI. Participez collectivement à des achats destinés aux commerces de proximité et suivez chaque étape en toute transparence.</p></div><HeroArt/></section>
+   <section className="listing" id="opportunites"><div className="listing-head"><h2>Opportunités de participation</h2><div className="tools"><select aria-label="Filtrer par secteur" value={sector} onChange={e=>setSector(e.target.value)}><option>Tous</option><option>Boutique</option><option>Hygiène</option><option>Boissons</option><option>Restaurant</option><option>Gaz</option></select><label className="search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher"/></label></div></div>
+    <div className="mobile-filter"><select value={sector} onChange={e=>setSector(e.target.value)}><option>Tous les secteurs</option><option>Boutique</option><option>Hygiène</option><option>Boissons</option><option>Restaurant</option><option>Gaz</option></select><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher une opération"/></div>
+    <div className="project-grid">{filtered.map((p,i)=><ProjectCard p={p} key={p.name+i}/>)}</div>
+    <p className="notice">Les opérations présentées sont des exemples de préparation. Aucune collecte n’est ouverte à ce stade. Les montants et durées sont indicatifs ; aucun gain n’est garanti.</p>
+   </section>
+   <section className="how" id="fonctionnement"><h2>Comment ça marche ?</h2><div className="how-grid"><div><b>01</b><strong>Choisissez une opération</strong><p>Consultez son objectif, son budget et ses conditions.</p></div><div><b>02</b><strong>Définissez votre participation</strong><p>Choisissez un montant dans les limites prévues.</p></div><div><b>03</b><strong>Suivez l’activité</strong><p>Retrouvez les étapes, justificatifs et résultats réels.</p></div></div></section>
+  </main>
+  <footer id="contact"><Logo/><span>Investir ensemble. Grandir ensemble.</span><small>© {new Date().getFullYear()} WELI · Côte d’Ivoire</small></footer>
+ </div>
 }
-
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(<App/>);
