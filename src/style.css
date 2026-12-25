@@ -121,3 +121,8 @@ footer{max-width:1240px;border-top:1px solid #edf0ed;min-height:90px}
 
 /* Recentrage du logo vers la droite pour dégager le texte du hero */
 @media(min-width:901px){.hero-weli{justify-content:space-between;gap:24px}.hero-weli .hero-copy{width:40%;max-width:560px;flex:0 1 560px}.hero-weli .hero-visual{width:60%;max-width:1100px;flex:1 1 60%;margin-left:auto;margin-right:-5%;justify-content:flex-end;padding-right:0}.hero-weli .hero-brand-mark{width:min(100%,1000px);max-height:400px;object-position:right center}}
+
+
+/* Décalage du texte du bandeau vers la gauche, sans modifier le mobile */
+@media(min-width:641px){.hero-weli .hero-copy{position:relative;left:-36px}}
+@media(min-width:1200px){.hero-weli .hero-copy{left:-58px}}
