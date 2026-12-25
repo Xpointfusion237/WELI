@@ -215,3 +215,91 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
   .hero-weli .hero-trust{gap:9px 13px}
   .hero-weli .hero-trust span{font-size:9px}
 }
+
+
+/* Harmonisation finale du bandeau WELI : lisibilité, équilibre et responsive */
+.hero-weli{isolation:isolate}
+.hero-weli .hero-copy{z-index:3}
+.hero-weli .hero-visual{z-index:1}
+.hero-weli .hero-brand-mark{
+  filter:drop-shadow(0 10px 26px #001e1b38);
+  transform:translateX(1.5%);
+}
+.hero-weli .hero-eyebrow{
+  line-height:1.5;
+  text-wrap:balance;
+}
+.hero-weli h1{
+  text-wrap:balance;
+  line-height:1.13;
+}
+.hero-weli p{
+  max-width:530px;
+  text-wrap:pretty;
+}
+.hero-weli .hero-primary{
+  min-height:46px;
+  padding:13px 20px;
+  border-radius:28px;
+  font-size:12px;
+  letter-spacing:.1px;
+}
+.hero-weli .hero-secondary{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  font-size:12px;
+}
+.hero-weli .hero-trust{
+  row-gap:10px;
+  column-gap:18px;
+}
+.hero-weli .hero-trust span{
+  font-size:10px;
+  line-height:1.5;
+}
+@media(min-width:1200px){
+  .hero-weli .hero-nowrap{font-size:clamp(27px,2.35vw,34px);letter-spacing:-1.1px}
+  .hero-weli .hero-copy{max-width:550px}
+}
+@media(min-width:901px) and (max-width:1199px){
+  .hero-weli .hero-copy{width:43%;flex-basis:43%;left:-20px}
+  .hero-weli .hero-visual{width:57%;flex-basis:57%;margin-right:-2%}
+  .hero-weli .hero-nowrap{font-size:clamp(23px,2.45vw,29px);letter-spacing:-.9px}
+  .hero-weli .hero-brand-mark{max-height:310px}
+}
+@media(min-width:641px) and (max-width:900px){
+  .hero-weli{min-height:390px;padding:44px 5%;gap:12px}
+  .hero-weli .hero-copy{width:62%;max-width:600px;left:0}
+  .hero-weli .hero-visual{width:38%;height:250px;right:0;margin:0}
+  .hero-weli .hero-brand-mark{width:100%;max-height:230px}
+  .hero-weli .hero-nowrap{font-size:clamp(22px,3.2vw,29px);letter-spacing:-.8px}
+}
+@media(max-width:640px){
+  .hero-weli{min-height:0;padding:38px 20px 150px}
+  .hero-weli .hero-copy{width:100%;max-width:none;left:0}
+  .hero-weli .hero-eyebrow{font-size:8px;letter-spacing:1.15px;margin-bottom:12px}
+  .hero-weli h1{font-size:clamp(27px,7.6vw,34px);line-height:1.16;letter-spacing:-1.1px}
+  .hero-weli .hero-nowrap{font-size:clamp(15px,4.55vw,20px);letter-spacing:-.55px}
+  .hero-weli p{font-size:12px;line-height:1.65;max-width:100%}
+  .hero-weli .hero-actions{gap:13px;margin-top:18px}
+  .hero-weli .hero-primary{min-height:42px;padding:11px 15px;font-size:10px}
+  .hero-weli .hero-secondary{min-height:38px;font-size:10px}
+  .hero-weli .hero-trust{gap:8px 13px;margin-top:17px}
+  .hero-weli .hero-trust span{font-size:8px}
+  .hero-weli .hero-visual{
+    width:205px;height:125px;right:5px;bottom:4px;
+    transform:none;opacity:.9;justify-content:flex-end;
+  }
+  .hero-weli .hero-brand-mark{width:185px;max-height:105px}
+  .hero-weli .hero-visual:before{width:100%;height:100%}
+}
+@media(max-width:360px){
+  .hero-weli{padding-left:16px;padding-right:16px}
+  .hero-weli .hero-nowrap{font-size:15px;letter-spacing:-.65px}
+  .hero-weli .hero-visual{width:175px}
+  .hero-weli .hero-brand-mark{width:160px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-weli .hero-primary,.hero-weli .hero-secondary,.hero-weli .hero-brand-mark{transform:none}
+}
