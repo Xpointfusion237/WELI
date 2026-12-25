@@ -115,3 +115,6 @@ footer{max-width:1240px;border-top:1px solid #edf0ed;min-height:90px}
 
 /* Logo à 500 px sur ordinateur */
 @media(min-width:641px){.hero-visual{width:50%;max-width:700px}.hero-brand-mark{width:min(90%,600px);max-height:300px}}
+
+/* Logo WELI : largeur maximale de 1000 px sur grand écran */
+@media(min-width:901px){.hero-weli .hero-copy{width:40%;max-width:600px}.hero-weli .hero-visual{width:60%;max-width:1100px;flex-shrink:0}.hero-weli .hero-brand-mark{width:min(100%,1000px);max-height:400px}}
