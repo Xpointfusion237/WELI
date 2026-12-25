@@ -104,5 +104,5 @@ footer{max-width:1240px;border-top:1px solid #edf0ed;min-height:90px}
 
 
 /* Logo WELI intégré au bandeau, sans panneau ni carré */
-.hero-brand-mark{position:relative;z-index:1;width:min(68%,250px);max-height:120px;object-fit:contain;filter:brightness(0) invert(1);opacity:.96;}
-@media(max-width:640px){.hero-brand-mark{width:185px;max-height:86px;opacity:.9}.hero-visual{opacity:.62}}
+.hero-brand-mark{position:relative;z-index:1;width:min(42%,155px);max-height:76px;object-fit:contain;filter:brightness(0) invert(1);opacity:.96;}
+@media(max-width:640px){.hero-brand-mark{width:112px;max-height:58px;opacity:.9}.hero-visual{opacity:.62}}
