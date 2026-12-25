@@ -303,3 +303,48 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 @media(prefers-reduced-motion:reduce){
   .hero-weli .hero-primary,.hero-weli .hero-secondary,.hero-weli .hero-brand-mark{transform:none}
 }
+
+
+/* Bouton flottant de retour en haut de page */
+.back-to-top{
+  position:fixed;
+  right:26px;
+  bottom:26px;
+  z-index:1000;
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #ffffffb8;
+  border-radius:50%;
+  background:linear-gradient(145deg,#176b58,#064b42);
+  color:#fff;
+  font-family:inherit;
+  font-size:27px;
+  font-weight:500;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 7px 22px #062e2850;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  animation:backToTopAppear .2s ease-out both;
+}
+.back-to-top:hover{
+  transform:translateY(-4px);
+  background:linear-gradient(145deg,#21866d,#07594d);
+  box-shadow:0 11px 26px #062e2860;
+}
+.back-to-top:focus-visible{
+  outline:3px solid #f29123;
+  outline-offset:3px;
+}
+@keyframes backToTopAppear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:640px){
+  .back-to-top{right:17px;bottom:18px;width:44px;height:44px;font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .back-to-top{animation:none;transition:none}
+}
