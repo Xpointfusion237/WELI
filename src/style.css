@@ -653,3 +653,17 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-space-quick-actions button:first-child,.weli-wallet-actions button:first-child{border-color:#102b50;background:#102b50;color:#fff}
 .weli-space-quick-actions button:hover,.weli-wallet-actions button:hover{filter:brightness(.97);transform:translateY(-1px)}
 @media(max-width:640px){.weli-space-heading{align-items:flex-start;gap:9px}.weli-back-button{min-height:34px;padding:7px 9px;font-size:10px}.weli-space-top-actions{gap:8px}.weli-notification-bell{width:36px;height:36px}.weli-space-secure{font-size:8px;white-space:normal;text-align:right}.weli-file-completion{padding:15px}.weli-file-checks{grid-template-columns:1fr}.weli-space-quick-actions{display:grid;grid-template-columns:1fr}.weli-space-quick-actions button{width:100%}.weli-wallet-actions button{flex:1}}
+
+
+.weli-withdrawal-form{margin:18px 0;padding:20px;border:1px solid #dce8df;border-radius:14px;background:#fbfdfb}
+.weli-withdrawal-form h3,.weli-withdrawal-history h3{margin:0 0 14px;color:#173f32;font-size:16px}
+.weli-withdrawal-history{margin-top:20px;padding:18px;border:1px solid #e3ebe5;border-radius:13px;background:#fff}
+.weli-withdrawal-history>article{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid #edf1ee}
+.weli-withdrawal-history>article>div{display:grid;gap:5px}
+.weli-withdrawal-history>article b{color:#193f32;font-size:13px}
+.weli-withdrawal-history small{color:#718078;font-size:10px}
+.weli-withdrawal-status{display:inline-flex;align-items:center;padding:6px 9px;border-radius:30px;background:#f3f5f4;color:#65736b;font-size:10px;font-weight:750;white-space:nowrap}
+.weli-withdrawal-status.approved{background:#e9f7ed;color:#18783b}
+.weli-withdrawal-status.rejected{background:#fff0ef;color:#b23c35}
+.weli-withdrawal-status.pending{background:#fff6e8;color:#946018}
+@media(max-width:600px){.weli-withdrawal-history>article{align-items:flex-start;flex-direction:column}.weli-withdrawal-status{align-self:flex-start}}
