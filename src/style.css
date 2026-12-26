@@ -348,3 +348,35 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 @media(prefers-reduced-motion:reduce){
   .back-to-top{animation:none;transition:none}
 }
+
+
+/* Espace membre WELI */
+.weli-auth-backdrop{position:fixed;inset:0;z-index:2000;background:#061d1acc;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.weli-auth-modal{position:relative;width:min(100%,520px);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid #e5eee9;border-radius:22px;padding:32px;box-shadow:0 24px 80px #001d1b55;color:#18332d}
+.weli-auth-close{position:absolute;right:17px;top:13px;border:0;background:#f1f5f2;color:#31554b;border-radius:50%;width:34px;height:34px;font-size:24px;cursor:pointer}
+.weli-auth-brand{font-size:28px;font-weight:900;letter-spacing:2px;color:#07594d}
+.weli-auth-kicker{font-size:9px;letter-spacing:1.5px;color:#789087;font-weight:800;margin:4px 0 15px}
+.weli-auth-modal h2{font-size:26px;line-height:1.2;margin:0 0 8px;color:#173c34}
+.weli-auth-intro{font-size:13px;line-height:1.6;color:#687e75;margin:0 0 20px}
+.weli-auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f2;padding:4px;border-radius:12px;margin-bottom:18px}
+.weli-auth-tabs button{border:0;background:transparent;border-radius:9px;padding:11px;color:#557067;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.weli-auth-tabs button.active{background:#fff;color:#07594d;box-shadow:0 2px 8px #0a46300f}
+.weli-auth-form{display:grid;gap:13px}
+.weli-auth-form label{display:grid;gap:6px;color:#34564c;font-size:11px;font-weight:700}
+.weli-auth-form input:not([type=checkbox]):not([type=file]),.weli-auth-form select{width:100%;min-height:43px;border:1px solid #dce7e1;border-radius:9px;background:#fff;padding:10px 12px;color:#183a32;font-family:inherit;font-size:13px;outline:none}
+.weli-auth-form input:focus,.weli-auth-form select:focus{border-color:#1b8a70;box-shadow:0 0 0 3px #1b8a7015}
+.weli-auth-two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.weli-auth-form .weli-photo-field input[type=file]{font-size:11px;color:#577168}
+.weli-photo-field small{font-size:10px;font-weight:400;color:#82958d;line-height:1.4}
+.weli-auth-form .weli-terms{display:flex;align-items:flex-start;gap:9px;font-weight:500;font-size:11px;line-height:1.5}
+.weli-terms input{margin-top:2px;accent-color:#08715e}
+.weli-terms a{color:#08715e;text-decoration:underline}
+.weli-captcha{min-height:65px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.weli-auth-submit{border:0;border-radius:30px;background:linear-gradient(135deg,#0b725e,#064b42);color:white;min-height:47px;padding:12px 20px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px #07594d22}
+.weli-auth-submit:disabled{opacity:.65;cursor:wait}
+.weli-auth-error,.weli-auth-success{font-size:12px;line-height:1.5;padding:10px 12px;border-radius:9px;margin:0}
+.weli-auth-error{color:#9c2929;background:#fff0f0;border:1px solid #f4d1d1}
+.weli-auth-success{color:#17644e;background:#edf8f2;border:1px solid #d3eadc}
+.weli-auth-privacy{font-size:10px;line-height:1.55;color:#82948c;margin:15px 0 0}
+.member-label{font-size:11px;font-weight:700;color:#07594d}
+@media(max-width:560px){.weli-auth-backdrop{padding:10px;align-items:flex-start}.weli-auth-modal{max-height:calc(100vh - 20px);padding:25px 19px 22px;border-radius:17px}.weli-auth-modal h2{font-size:23px}.weli-auth-two{grid-template-columns:1fr;gap:12px}}
