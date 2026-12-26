@@ -113,7 +113,7 @@ function App(){
   </main>}
   {showBackToTop&&<button className="back-to-top" type="button" onClick={backToTop} aria-label="Retour en haut de page" title="Retour en haut">↑</button>}
   {authOpen&&<AuthModal mode={authMode} onClose={()=>setAuthOpen(false)} onAuthenticated={user=>{setMember(user);setActiveView("account")}}/>}
-  {activeView==="home"&&<footer id="contact"><Logo/><span>Investir ensemble. Grandir ensemble.</span><div className="footer-links"><a href="#apropos">À propos</a><a href="#fonctionnement">Fonctionnement</a><a href="#opportunites">Les projets</a></div><small>© {new Date().getFullYear()} WELI · Côte d’Ivoire</small></footer>
+  {activeView==="home"&&<footer id="contact"><Logo/><span>Investir ensemble. Grandir ensemble.</span><div className="footer-links"><a href="#apropos">À propos</a><a href="#fonctionnement">Fonctionnement</a><a href="#opportunites">Les projets</a></div><small>© {new Date().getFullYear()} WELI · Côte d’Ivoire</small></footer>}
  </div>
 }
 createRoot(document.getElementById("root")).render(<App/>);
