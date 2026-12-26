@@ -51,7 +51,7 @@ function App(){
  const [wallet,setWallet]=useState(null),[walletLoading,setWalletLoading]=useState(false),[walletError,setWalletError]=useState("");
  const [memberProfile,setMemberProfile]=useState(null),[memberAvatar,setMemberAvatar]=useState(""),[avatarBusy,setAvatarBusy]=useState(false),[avatarError,setAvatarError]=useState("");
  const [cameraStream,setCameraStream]=useState(null),[cameraError,setCameraError]=useState("");
- const cameraVideoRef=useRef(null);
+ const cameraVideoRef=useRef(null),oauthCompletionRef=useRef(false);
  const [depositAmount,setDepositAmount]=useState(""),[depositMethod,setDepositMethod]=useState("orange_money"),[depositReference,setDepositReference]=useState(""),[depositNote,setDepositNote]=useState(""),[depositBusy,setDepositBusy]=useState(false),[depositMessage,setDepositMessage]=useState(""),[depositError,setDepositError]=useState(""),[depositRequests,setDepositRequests]=useState([]);
  const [isWeliAdmin,setIsWeliAdmin]=useState(false),[teamRequests,setTeamRequests]=useState([]),[teamBusy,setTeamBusy]=useState(false);
  const [adminTab,setAdminTab]=useState("members"),[adminMembers,setAdminMembers]=useState([]),[adminProjects,setAdminProjects]=useState([]),[adminError,setAdminError]=useState(""),[adminLoading,setAdminLoading]=useState(false);
@@ -65,7 +65,52 @@ function App(){
  },[]);
  const backToTop=()=>window.scrollTo({top:0,behavior:"smooth"});
  useEffect(()=>{if(cameraStream&&cameraVideoRef.current){cameraVideoRef.current.srcObject=cameraStream;cameraVideoRef.current.play().catch(()=>setCameraError("Impossible de démarrer l’aperçu vidéo."))}return()=>{if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop())}},[cameraStream]);
- useEffect(()=>{let alive=true;supabase.auth.getUser().then(async({data})=>{if(!alive)return;setMember(data.user||null);if(data.user){try{await uploadPendingAvatarForUser(data.user.id)}catch(error){console.warn("WELI avatar upload:",error)}}});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{setMember(session?.user||null);if(session?.user)window.setTimeout(()=>uploadPendingAvatarForUser(session.user.id).catch(error=>console.warn("WELI avatar upload:",error)),0)});return ()=>{alive=false;subscription.unsubscribe()};},[]);
+ useEffect(()=>{
+  let alive=true;
+  const completeSocialRegistration=async user=>{
+   if(!user||oauthCompletionRef.current)return;
+   const stored=localStorage.getItem("weli_oauth_registration_v2");
+   if(!stored){setMember(user);return;}
+   oauthCompletionRef.current=true;
+   try{
+    const details=JSON.parse(stored);
+    const {data:existingProfile,error:profileLookupError}=await supabase.from("profiles").select("id").eq("id",user.id).maybeSingle();
+    if(profileLookupError)throw profileLookupError;
+    if(!existingProfile){
+     const {error:metadataError}=await supabase.auth.updateUser({data:{
+      first_name:details.firstName,last_name:details.lastName,country:details.country,
+      city:details.city,phone:details.phone,date_of_birth:details.dob,
+      terms_accepted:details.termsAccepted,risk_accepted:details.riskAccepted,
+      participation_accepted:details.participationAccepted,terms_version:details.termsVersion
+     }});
+     if(metadataError)throw metadataError;
+     const {error:completionError}=await supabase.rpc("complete_weli_oauth_registration",{
+      p_first_name:details.firstName,p_last_name:details.lastName,p_country:details.country,
+      p_city:details.city,p_phone:details.phone,p_date_of_birth:details.dob,
+      p_terms_accepted:details.termsAccepted,p_risk_accepted:details.riskAccepted,
+      p_participation_accepted:details.participationAccepted,p_terms_version:details.termsVersion
+     });
+     if(completionError)throw completionError;
+    }
+    localStorage.removeItem("weli_oauth_registration_v2");
+    if(alive){setMember(user);setActiveView("account");}
+    window.setTimeout(()=>uploadPendingAvatarForUser(user.id).catch(error=>console.warn("WELI avatar upload:",error)),0);
+   }catch(error){
+    console.error("WELI social registration:",error);
+    localStorage.removeItem("weli_oauth_registration_v2");
+    await supabase.auth.signOut();
+    if(alive){setMember(null);setAuthMode("register");setAuthOpen(true);window.alert(error.message||"Impossible de terminer l’inscription sociale. Vérifie les informations saisies.");}
+   }finally{oauthCompletionRef.current=false;}
+  };
+  supabase.auth.getUser().then(({data})=>{if(!alive)return;if(data.user)completeSocialRegistration(data.user);else setMember(null);});
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+   const user=session?.user||null;
+   if(user&&localStorage.getItem("weli_oauth_registration_v2"))window.setTimeout(()=>completeSocialRegistration(user),0);
+   else setMember(user);
+   if(user&&!localStorage.getItem("weli_oauth_registration_v2"))window.setTimeout(()=>uploadPendingAvatarForUser(user.id).catch(error=>console.warn("WELI avatar upload:",error)),0);
+  });
+  return ()=>{alive=false;subscription.unsubscribe();};
+ },[]);
  useEffect(()=>{let active=true;if(!member){setMemberProfile(null);setMemberAvatar("");setWallet(null);setWalletError("");setDepositRequests([]);setIsWeliAdmin(false);setTeamRequests([]);return}supabase.from("profiles").select("first_name,last_name,phone,city,country,avatar_path,member_number").eq("id",member.id).maybeSingle().then(async({data,error})=>{if(!active||error)return;setMemberProfile(data||{});if(data?.avatar_path){const {data:photo}=await supabase.storage.from("weli-profiles").createSignedUrl(data.avatar_path,3600);if(active)setMemberAvatar(photo?.signedUrl||"")}});setWalletLoading(true);Promise.all([supabase.rpc("refresh_weli_wallet_activation"),supabase.from("weli_deposit_requests").select("id,amount_xof,payment_method,payment_reference,status,created_at,reviewed_at,admin_note").order("created_at",{ascending:false}).limit(10),supabase.rpc("is_weli_admin")]).then(async([walletResult,requestsResult,adminResult])=>{if(!active)return;if(walletResult.error){setWalletError(walletResult.error.message||"Portefeuille indisponible");setWallet(null)}else{setWallet(Array.isArray(walletResult.data)?walletResult.data[0]:walletResult.data);setWalletError("")}if(!requestsResult.error)setDepositRequests(requestsResult.data||[]);const admin=adminResult.data===true;setIsWeliAdmin(admin);if(admin){const [{data,error},{data:members, error:membersError},{data:storedProjects,error:projectsError}]=await Promise.all([supabase.rpc("list_weli_deposit_requests"),supabase.rpc("weli_admin_list_members"),supabase.from("weli_projects").select("*").order("created_at",{ascending:false})]);if(active&&!error)setTeamRequests(data||[]);if(active&&!membersError)setAdminMembers(members||[]);if(active&&!projectsError)setAdminProjects(storedProjects||[]);if(active&&(membersError||projectsError))setAdminError((membersError||projectsError).message)}}).catch(error=>{if(active)setWalletError(error.message||"Chargement impossible")}).finally(()=>{if(active)setWalletLoading(false)});return()=>{active=false}},[member]);
 
  const reloadMemberData=async()=>{const [{data:walletData,error:walletErr},{data:requestsData,error:requestsErr}]=await Promise.all([supabase.rpc("refresh_weli_wallet_activation"),supabase.from("weli_deposit_requests").select("id,amount_xof,payment_method,payment_reference,status,created_at,reviewed_at,admin_note").order("created_at",{ascending:false}).limit(10)]);if(!walletErr)setWallet(Array.isArray(walletData)?walletData[0]:walletData);if(!requestsErr)setDepositRequests(requestsData||[]);};
