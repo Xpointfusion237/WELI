@@ -78,7 +78,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
   }, [onClose]);
 
   const change = e => setForm(s => ({ ...s, [e.target.name]: e.target.value }));
-  const switchTab = next => { setTab(next); setError(""); setNotice(""); setCaptcha(""); };
+  const switchTab = next => { setTab(next); setError(""); setNotice(""); setCaptcha(""); setAcceptances({ terms: false, risks: false, participation: false }); };
 
   async function startSocialRegistration(provider) {
     setError(""); setNotice("");
@@ -212,7 +212,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
         {notice && <p className="weli-auth-success" role="status">{notice}</p>}
         <button className="weli-auth-submit" type="submit" disabled={busy}>{busy?"Traitement...":tab==="register"?"Créer mon compte":"Se connecter"}</button>
       </form>
-      <p className="weli-auth-privacy">La confirmation du compte se fait par e-mail. Le téléphone est conservé comme contact ; la connexion par téléphone sera activée après vérification de sa propriété.</p>
+      <p className="weli-auth-privacy">Les inscriptions par e-mail nécessitent une confirmation de l’adresse. Les inscriptions sociales passent par le fournisseur choisi. Le téléphone reste un contact à vérifier.</p>
     </section>
   </div>;
 }
