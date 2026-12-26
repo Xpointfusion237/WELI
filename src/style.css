@@ -394,3 +394,32 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-wallet-status span{font-size:10px;color:#718278}
 @media(max-width:900px){.weli-wallet-summary{margin:12px 5%;gap:16px}.weli-wallet-detail{padding-left:14px}}
 @media(max-width:640px){.weli-wallet-summary{margin:10px 13px;padding:14px;gap:12px}.weli-wallet-main{width:100%}.weli-wallet-main strong{font-size:21px}.weli-wallet-detail{flex:1;min-width:120px;padding-left:0;border-left:0}.weli-wallet-status{width:100%;margin-left:0;text-align:left;padding-top:9px;border-top:1px solid #d8e6dc}}
+
+
+/* Déclaration et contrôle des approvisionnements WELI */
+.weli-deposit-area,.weli-team-panel{max-width:1240px;margin:16px auto 22px;padding:22px;background:#fbfdfb;border:1px solid #e2ece5;border-radius:15px;color:#1b3d31}
+.weli-deposit-intro h2,.weli-team-panel h2{font-size:20px;margin:5px 0 7px;color:#164b3c}
+.weli-deposit-intro p{font-size:11px;line-height:1.65;color:#6c7e73;max-width:760px;margin:0}
+.weli-deposit-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.weli-deposit-form label{display:grid;gap:6px;font-size:10px;font-weight:700;color:#456457}
+.weli-deposit-form input,.weli-deposit-form select{min-width:0;width:100%;height:42px;border:1px solid #dce7df;border-radius:8px;background:#fff;padding:9px 11px;color:#183d31;font:inherit;font-size:12px}
+.weli-deposit-form button,.team-actions button{border:0;border-radius:24px;background:#0b725e;color:#fff;padding:11px 17px;font-size:11px;font-weight:800;cursor:pointer}
+.weli-deposit-form button{grid-column:1/-1;justify-self:start}
+.weli-deposit-form button:disabled,.team-actions button:disabled{opacity:.6;cursor:wait}
+.weli-deposit-error,.weli-deposit-success{grid-column:1/-1;margin:0;padding:10px;border-radius:8px;font-size:11px}
+.weli-deposit-error{background:#fff0f0;color:#9c2929}.weli-deposit-success{background:#edf8f2;color:#17644e}
+.weli-deposit-history{margin-top:20px;border-top:1px solid #e5eee7;padding-top:15px}
+.weli-deposit-history h3{font-size:13px;margin:0 0 10px}
+.weli-deposit-history>p{font-size:11px;color:#77867d}
+.weli-deposit-history article,.weli-team-panel article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1ee}
+.weli-deposit-history article:last-child,.weli-team-panel article:last-child{border-bottom:0}
+.weli-deposit-history article div,.weli-team-panel article div{display:grid;gap:4px;min-width:0}
+.weli-deposit-history article b,.weli-team-panel article b{font-size:12px}
+.weli-deposit-history small,.weli-team-panel small{font-size:10px;color:#738278;overflow-wrap:anywhere}
+.deposit-state{font-size:10px;font-weight:800;text-align:right}
+.state-pending{color:#9b6a10}.state-approved{color:#18734f}.state-rejected{color:#a23a3a}
+.weli-team-panel{background:#f4f8f5}
+.team-actions{display:flex!important;grid-template-columns:none;gap:8px!important}
+.team-actions .reject{background:#a23a3a}
+@media(max-width:900px){.weli-deposit-area,.weli-team-panel{margin:12px 5%}}
+@media(max-width:640px){.weli-deposit-area,.weli-team-panel{margin:10px 13px;padding:15px}.weli-deposit-form{grid-template-columns:1fr}.weli-deposit-form button{width:100%}.weli-deposit-history article,.weli-team-panel article{align-items:flex-start;flex-direction:column}.deposit-state{text-align:left}.team-actions{width:100%}.team-actions button{flex:1}}
