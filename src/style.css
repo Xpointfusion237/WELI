@@ -501,3 +501,12 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-acceptance-group .weli-terms{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:9px;margin:0;color:#40584d;font-size:11px;line-height:1.55}
 .weli-acceptance-group .weli-terms input{width:16px;height:16px;margin:1px 0 0;accent-color:#0b725e}
 .weli-acceptance-group .weli-terms a{color:#0b725e;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+
+.weli-social-signup{display:grid;gap:8px;margin:10px 0 4px;padding:13px;border:1px solid #e1e9e3;border-radius:12px;background:#fff}
+.weli-social-signup>p{margin:0;color:#102b50;font-size:12px;font-weight:800}
+.weli-social-signup>small{color:#718278;font-size:10px;line-height:1.5}
+.weli-social-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.weli-social-buttons button{min-height:38px;padding:8px 6px;border:1px solid #dbe5de;border-radius:8px;background:#fff;color:#173c34;font:inherit;font-size:10px;font-weight:750;cursor:pointer}
+.weli-social-buttons button:hover{border-color:#0b725e;background:#f4faf6}
+.weli-social-buttons button:disabled{opacity:.55;cursor:wait}
+@media(max-width:480px){.weli-social-buttons{grid-template-columns:1fr}.weli-social-buttons button{min-height:42px;font-size:11px}}
