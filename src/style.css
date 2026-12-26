@@ -380,3 +380,17 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-auth-privacy{font-size:10px;line-height:1.55;color:#82948c;margin:15px 0 0}
 .member-label{font-size:11px;font-weight:700;color:#07594d}
 @media(max-width:560px){.weli-auth-backdrop{padding:10px;align-items:flex-start}.weli-auth-modal{max-height:calc(100vh - 20px);padding:25px 19px 22px;border-radius:17px}.weli-auth-modal h2{font-size:23px}.weli-auth-two{grid-template-columns:1fr;gap:12px}}
+
+
+/* Résumé du portefeuille WELI après connexion */
+.weli-wallet-summary{max-width:1240px;margin:18px auto;padding:17px 22px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:#f3f8f5;border:1px solid #deebe2;border-radius:14px;color:#173d32}
+.weli-wallet-main{display:grid;gap:5px;min-width:170px}
+.weli-wallet-label{font-size:9px;letter-spacing:1.2px;font-weight:800;color:#668176}
+.weli-wallet-main strong{font-size:23px;letter-spacing:-.5px;color:#07594d}
+.weli-wallet-detail{display:grid;gap:5px;padding-left:23px;border-left:1px solid #d8e6dc;font-size:10px;color:#6e8076}
+.weli-wallet-detail b{font-size:13px;color:#284c3e}
+.weli-wallet-status{margin-left:auto;display:grid;gap:5px;text-align:right;font-size:11px}
+.weli-wallet-status b{color:#18734f}
+.weli-wallet-status span{font-size:10px;color:#718278}
+@media(max-width:900px){.weli-wallet-summary{margin:12px 5%;gap:16px}.weli-wallet-detail{padding-left:14px}}
+@media(max-width:640px){.weli-wallet-summary{margin:10px 13px;padding:14px;gap:12px}.weli-wallet-main{width:100%}.weli-wallet-main strong{font-size:21px}.weli-wallet-detail{flex:1;min-width:120px;padding-left:0;border-left:0}.weli-wallet-status{width:100%;margin-left:0;text-align:left;padding-top:9px;border-top:1px solid #d8e6dc}}
