@@ -213,10 +213,7 @@ function App(){
      <div className="weli-space-section-intro"><span className="weli-wallet-label">ACTIVITÉ FINANCIÈRE</span><h2>Historique des opérations</h2><p>Les mouvements affichés proviennent des écritures enregistrées dans le portefeuille WELI.</p></div>
      {memberActivityLoading?<p>Chargement…</p>:memberTransactions.length===0?<div className="weli-space-empty"><h3>Aucune transaction enregistrée</h3><p>Les opérations confirmées apparaîtront ici.</p></div>:<div className="weli-member-transactions"><table><thead><tr><th>Date</th><th>Opération</th><th>Référence / détail</th><th>Montant</th><th>Statut</th></tr></thead><tbody>{memberTransactions.map(t=><tr key={t.id}><td>{new Date(t.created_at).toLocaleDateString("fr-FR")}</td><td>{t.transaction_type==="credit"?"Crédit":"Débit"}</td><td>{t.description||t.reference||"—"}</td><td>{formatWalletAmount(t.amount_xof,"XOF")}</td><td>{({completed:"Confirmée",pending:"En attente",failed:"Échouée",cancelled:"Annulée"})[t.status]||t.status}</td></tr>)}</tbody></table></div>}
     </>}
-     <div className="weli-space-empty"><span>▦</span><h2>Mes projets</h2><p>Vos participations aux projets WELI apparaîtront ici dès qu’une participation sera enregistrée.</p><button onClick={()=>{setActiveView("home");setTimeout(()=>document.getElementById("opportunites")?.scrollIntoView({behavior:"smooth"}),50)}}>Découvrir les projets</button></div>
-    </>}{accountTab==="history"&&<>
-     <div className="weli-space-empty"><span>◷</span><h2>Historique des opérations</h2><p>Les opérations financières validées apparaîtront ici. Aucune opération n’est actuellement disponible dans cet historique.</p><button onClick={()=>setAccountTab("deposits")}>Voir mes approvisionnements</button></div>
-    </>}
+
    </div>
   </section>}
   {isWeliAdmin&&activeView==="admin"&&<section className="weli-admin-dashboard">
