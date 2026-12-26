@@ -513,3 +513,63 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 
 /* WELI password recovery */
 .weli-forgot-link{display:block;width:100%;border:0;background:transparent;color:#245b91;font-size:12px;font-weight:700;text-align:right;padding:2px 0 8px;cursor:pointer}.weli-forgot-link:hover{text-decoration:underline}
+
+
+/* Tableau de bord membre WELI — navigation et présentation */
+.weli-member-space{width:min(1440px,calc(100% - 48px));min-height:680px;margin:28px auto 48px;display:grid;grid-template-columns:250px minmax(0,1fr);background:#f6f8f7;border:1px solid #e5ebe7;border-radius:18px;overflow:hidden;color:#18352d}
+.weli-space-sidebar{display:flex;flex-direction:column;min-width:0;padding:24px 16px;background:#fff;border-right:1px solid #e7ece8}
+.weli-space-brand{display:grid;justify-items:start;gap:6px;padding:0 12px 22px;border-bottom:1px solid #edf1ee}
+.weli-space-brand .logo{width:112px;height:auto;object-fit:contain}
+.weli-space-brand>span{font-size:9px;letter-spacing:1.6px;font-weight:850;color:#819188}
+.weli-space-user{display:flex;align-items:center;gap:10px;padding:20px 8px}
+.weli-space-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#eaf1ed;color:#102b50;font-weight:800}
+.weli-space-avatar img{width:100%;height:100%;object-fit:cover}
+.weli-space-user>div{display:grid;gap:4px;min-width:0}
+.weli-space-user b{font-size:11px;color:#203d32;overflow-wrap:anywhere}
+.weli-space-user small{font-size:9px;color:#87948c}
+.weli-space-nav{display:grid;gap:5px}
+.weli-space-nav button,.weli-space-logout{display:flex;align-items:center;gap:12px;width:100%;min-height:43px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#63756b;text-align:left;font:inherit;font-size:12px;cursor:pointer}
+.weli-space-nav button>span,.weli-space-logout>span{font-weight:650}
+.weli-space-nav button:hover,.weli-space-logout:hover{background:#f4f7f5;color:#174f3d}
+.weli-space-nav button.active{background:#eaf4ee;color:#126044;font-weight:800}
+.weli-space-logout{margin-top:auto;border-top:1px solid #edf1ee;border-radius:0;padding-top:18px;color:#8a5b54}
+.weli-space-content{min-width:0;padding:28px 32px 36px}
+.weli-space-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.weli-space-top>div>span,.weli-space-welcome>div>span,.weli-space-panel-heading>div>span{font-size:9px;letter-spacing:1.5px;font-weight:850;color:#819187}
+.weli-space-top h1{margin:5px 0 0;font-size:25px;letter-spacing:-.5px;color:#183b2f}
+.weli-space-secure{font-size:10px;font-weight:700;color:#28805b;white-space:nowrap}
+.weli-space-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;overflow:hidden;padding:24px 27px;border-radius:14px;background:linear-gradient(110deg,#102b50,#174d43);color:#fff}
+.weli-space-welcome>div{position:relative;z-index:1}
+.weli-space-welcome>div>span{color:#c2d9ce}
+.weli-space-welcome h2{margin:7px 0;font-size:23px;color:#fff}
+.weli-space-welcome p{max-width:570px;margin:0;color:#d4e2dc;font-size:11px;line-height:1.6}
+.weli-space-welcome-mark{font-size:104px;line-height:1;font-weight:900;color:#ffffff18}
+.weli-space-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
+.weli-space-metrics article{display:grid;gap:8px;min-width:0;padding:18px;background:#fff;border:1px solid #e7ede9;border-radius:12px}
+.weli-space-metrics small{font-size:10px;color:#78877e}
+.weli-space-metrics b{font-size:clamp(16px,2vw,22px);letter-spacing:-.4px;color:#173f32;overflow-wrap:anywhere}
+.weli-space-metrics article>span{font-size:9px;color:#9aa59e}
+.weli-space-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.weli-space-panel{min-width:0;margin:0 0 14px;padding:19px 20px;background:#fff;border:1px solid #e7ede9;border-radius:12px}
+.weli-space-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.weli-space-panel-heading h3{margin:5px 0 0;font-size:15px;color:#1d4033}
+.weli-space-panel-heading button{border:0;background:transparent;color:#17674b;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.weli-space-panel>p{margin:13px 0 0;color:#7a8980;font-size:11px;line-height:1.6}
+.weli-space-recent{margin-top:14px}
+.weli-space-activity{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef2ef}
+.weli-space-activity:last-child{border-bottom:0}
+.weli-space-activity>div{display:grid;gap:4px}
+.weli-space-activity b{font-size:11px;color:#294b3b}
+.weli-space-activity small{font-size:9px;color:#87948c}
+.weli-space-empty{display:grid;justify-items:center;text-align:center;gap:10px;min-height:300px;align-content:center;padding:28px;background:#fff;border:1px solid #e7ede9;border-radius:13px}
+.weli-space-empty>span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#edf5ef;color:#17664a;font-size:24px}
+.weli-space-empty h2{margin:3px 0 0;font-size:19px;color:#183d30}
+.weli-space-empty p{max-width:460px;margin:0;color:#7b8981;font-size:11px;line-height:1.65}
+.weli-space-empty button{margin-top:7px;padding:10px 16px;border:0;border-radius:22px;background:#0b725e;color:white;font-size:11px;font-weight:750;cursor:pointer}
+.weli-member-space .weli-member-profile,.weli-member-space .weli-wallet-summary,.weli-member-space .weli-deposit-area{width:100%;max-width:none;margin:0 0 16px;box-shadow:none}
+.weli-member-space .weli-member-profile{padding:18px}
+.weli-member-space .weli-wallet-summary{padding:20px;gap:20px}
+.weli-member-space .weli-deposit-area{padding:20px}
+.weli-member-space .weli-member-identity h2{font-size:19px}
+@media(max-width:900px){.weli-member-space{width:calc(100% - 28px);grid-template-columns:205px minmax(0,1fr)}.weli-space-content{padding:23px 19px}.weli-space-metrics{grid-template-columns:1fr 1fr}.weli-space-metrics article:last-child{grid-column:1/-1}}
+@media(max-width:640px){.weli-member-space{width:calc(100% - 20px);margin:12px auto 28px;grid-template-columns:1fr;border-radius:13px}.weli-space-sidebar{padding:12px;border-right:0;border-bottom:1px solid #e7ece8}.weli-space-brand{display:none}.weli-space-user{padding:4px 5px 12px}.weli-space-nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px}.weli-space-nav button{width:auto;min-width:max-content;min-height:38px;padding:8px 10px;font-size:10px}.weli-space-nav button>span{font-weight:700}.weli-space-logout{margin-top:8px;min-height:34px;padding:7px 5px;border-top:0;font-size:10px}.weli-space-content{padding:17px 13px 22px}.weli-space-top{align-items:flex-start;margin-bottom:15px}.weli-space-top h1{font-size:21px}.weli-space-welcome{padding:19px}.weli-space-welcome h2{font-size:19px}.weli-space-welcome-mark{font-size:70px}.weli-space-metrics{gap:8px;margin:10px 0}.weli-space-metrics article{padding:13px 11px;gap:6px}.weli-space-metrics b{font-size:16px}.weli-space-panels{grid-template-columns:1fr;gap:0}.weli-space-panel{padding:15px}.weli-space-panel-heading{align-items:flex-start}.weli-member-space .weli-member-profile{flex-wrap:wrap}.weli-member-space .weli-wallet-summary{display:flex}.weli-member-space .weli-deposit-area{padding:14px}}
