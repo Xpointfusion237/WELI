@@ -1,0 +1,172 @@
+import React, { useEffect, useRef, useState } from "react";
+import { supabase } from "./supabase";
+
+const SITE_KEY = "0x4AAAAAAHCb8_q3iIB-pjeN";
+
+function Captcha({ onToken }) {
+  const node = useRef(null);
+  const widget = useRef(null);
+  useEffect(() => {
+    let cancelled = false;
+    const render = () => {
+      if (cancelled || !node.current || !window.turnstile || widget.current !== null) return;
+      widget.current = window.turnstile.render(node.current, {
+        sitekey: SITE_KEY,
+        callback: onToken,
+        "expired-callback": () => onToken(""),
+        "error-callback": () => onToken("")
+      });
+    };
+    let script = document.querySelector('script[data-weli-turnstile="true"]');
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.dataset.weliTurnstile = "true";
+      document.head.appendChild(script);
+    }
+    script.addEventListener("load", render);
+    if (window.turnstile) render();
+    return () => {
+      cancelled = true;
+      script.removeEventListener("load", render);
+      if (widget.current !== null && window.turnstile) window.turnstile.remove(widget.current);
+      widget.current = null;
+    };
+  }, [onToken]);
+  return <div className="weli-captcha"><div ref={node}/></div>;
+}
+
+function adult(dob) {
+  if (!dob) return false;
+  const cutoff = new Date();
+  cutoff.setFullYear(cutoff.getFullYear() - 18);
+  return new Date(dob + "T00:00:00") <= cutoff;
+}
+
+async function uploadPendingPhoto(userId) {
+  const dataUrl = localStorage.getItem("weli_pending_avatar");
+  if (!dataUrl) return;
+  const blob = await (await fetch(dataUrl)).blob();
+  const ext = blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg";
+  const path = userId + "/avatar." + ext;
+  const { error } = await supabase.storage.from("weli-profiles").upload(path, blob, { contentType: blob.type, upsert: true });
+  if (error) throw error;
+  const { error: profileError } = await supabase.from("profiles").update({ avatar_path: path }).eq("id", userId);
+  if (profileError) throw profileError;
+  localStorage.removeItem("weli_pending_avatar");
+}
+
+export default function AuthModal({ mode, onClose, onAuthenticated }) {
+  const [tab, setTab] = useState(mode || "login");
+  const [form, setForm] = useState({ firstName:"", lastName:"", country:"Côte d’Ivoire", city:"", phone:"", dob:"", email:"", password:"", confirm:"" });
+  const [photo, setPhoto] = useState(null);
+  const [captcha, setCaptcha] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => setTab(mode || "login"), [mode]);
+  useEffect(() => {
+    const esc = e => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", esc);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", esc); document.body.style.overflow = ""; };
+  }, [onClose]);
+
+  const change = e => setForm(s => ({ ...s, [e.target.name]: e.target.value }));
+  const switchTab = next => { setTab(next); setError(""); setNotice(""); setCaptcha(""); };
+
+  async function submit(e) {
+    e.preventDefault(); setBusy(true); setError(""); setNotice("");
+    try {
+      if (!captcha) throw new Error("Valide le contrôle anti-robot.");
+      if (tab === "register") {
+        if (!adult(form.dob)) throw new Error("L’inscription est réservée aux personnes âgées de 18 ans ou plus.");
+        if (form.password.length < 8) throw new Error("Le mot de passe doit contenir au moins 8 caractères.");
+        if (form.password !== form.confirm) throw new Error("Les mots de passe ne correspondent pas.");
+        if (!/^\+?[0-9]{8,15}$/.test(form.phone.replace(/[\s().-]/g, ""))) throw new Error("Numéro de téléphone invalide.");
+        if (!photo) throw new Error("Ajoute une photo de profil.");
+        if (!["image/jpeg","image/png","image/webp"].includes(photo.type) || photo.size > 1200000) throw new Error("Photo JPG, PNG ou WebP de 1,2 Mo maximum.");
+        const avatar = await new Promise((resolve,reject) => { const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=()=>reject(new Error("Lecture de la photo impossible.")); r.readAsDataURL(photo); });
+        localStorage.setItem("weli_pending_avatar", avatar);
+        const { data, error: err } = await supabase.auth.signUp({
+          email: form.email.trim(), password: form.password,
+          options: {
+            captchaToken: captcha,
+            emailRedirectTo: window.location.origin,
+            data: {
+              first_name: form.firstName.trim(), last_name: form.lastName.trim(),
+              country: form.country, city: form.city.trim(),
+              phone: form.phone.replace(/[\s().-]/g,""),
+              date_of_birth: form.dob, terms_accepted: true, terms_version: "v1"
+            }
+          }
+        });
+        if (err) throw err;
+        if (data.session && data.user) {
+          await uploadPendingPhoto(data.user.id);
+          onAuthenticated?.(data.user);
+          setNotice("Compte créé et connecté.");
+        } else {
+          setNotice("Inscription enregistrée. Confirme ton adresse e-mail pour activer le compte. La photo sera enregistrée à ta première connexion sur cet appareil.");
+        }
+      } else {
+        const { data, error: err } = await supabase.auth.signInWithPassword({
+          email: form.email.trim(), password: form.password, options: { captchaToken: captcha }
+        });
+        if (err) throw err;
+        if (data.user) {
+          try { await uploadPendingPhoto(data.user.id); } catch (photoError) { console.warn(photoError); }
+          onAuthenticated?.(data.user);
+          setNotice("Connexion réussie.");
+        }
+      }
+    } catch (err) {
+      setError(err.message || "Une erreur est survenue.");
+    } finally { setBusy(false); }
+  }
+
+  return <div className="weli-auth-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <section className="weli-auth-modal" role="dialog" aria-modal="true" aria-labelledby="weli-auth-title">
+      <button className="weli-auth-close" type="button" onClick={onClose} aria-label="Fermer">×</button>
+      <div className="weli-auth-brand">WELI</div>
+      <p className="weli-auth-kicker">INVESTIR ENSEMBLE · GRANDIR ENSEMBLE</p>
+      <h2 id="weli-auth-title">{tab==="register"?"Créer votre compte":"Accéder à votre espace"}</h2>
+      <p className="weli-auth-intro">{tab==="register"?"Inscris-toi pour accéder aux services WELI.":"Connecte-toi avec ton adresse e-mail et ton mot de passe."}</p>
+      <div className="weli-auth-tabs">
+        <button type="button" className={tab==="login"?"active":""} onClick={()=>switchTab("login")}>Connexion</button>
+        <button type="button" className={tab==="register"?"active":""} onClick={()=>switchTab("register")}>Inscription</button>
+      </div>
+      <form className="weli-auth-form" onSubmit={submit}>
+        {tab==="register" && <>
+          <div className="weli-auth-two">
+            <label>Nom<input name="lastName" value={form.lastName} onChange={change} required maxLength="80"/></label>
+            <label>Prénom<input name="firstName" value={form.firstName} onChange={change} required maxLength="80"/></label>
+          </div>
+          <div className="weli-auth-two">
+            <label>Pays<select name="country" value={form.country} onChange={change}><option>Côte d’Ivoire</option><option>Burkina Faso</option><option>Mali</option><option>Sénégal</option><option>Guinée</option><option>Bénin</option><option>Togo</option><option>Niger</option><option>Cameroun</option><option>Gabon</option><option>Autre</option></select></label>
+            <label>Ville<input name="city" value={form.city} onChange={change} required placeholder="Ex. Bouaké"/></label>
+          </div>
+          <div className="weli-auth-two">
+            <label>Téléphone<input name="phone" value={form.phone} onChange={change} required inputMode="tel" placeholder="0700000000"/></label>
+            <label>Date de naissance<input name="dob" type="date" value={form.dob} onChange={change} required/></label>
+          </div>
+        </>}
+        <label>Adresse e-mail<input name="email" type="email" value={form.email} onChange={change} required autoComplete="email" placeholder="exemple@email.com"/></label>
+        <label>Mot de passe<input name="password" type="password" value={form.password} onChange={change} required minLength="8" autoComplete={tab==="register"?"new-password":"current-password"}/></label>
+        {tab==="register" && <>
+          <label>Confirmer le mot de passe<input name="confirm" type="password" value={form.confirm} onChange={change} required minLength="8" autoComplete="new-password"/></label>
+          <label className="weli-photo-field">Photo de profil<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setPhoto(e.target.files?.[0]||null)} required/><small>JPG, PNG ou WebP · 1,2 Mo maximum.</small></label>
+          <label className="weli-terms"><input type="checkbox" required/><span>J’accepte les <a href="/conditions-generales.html" target="_blank" rel="noreferrer">conditions générales d’utilisation</a> et confirme avoir au moins 18 ans.</span></label>
+        </>}
+        <Captcha onToken={setCaptcha}/>
+        {error && <p className="weli-auth-error" role="alert">{error}</p>}
+        {notice && <p className="weli-auth-success" role="status">{notice}</p>}
+        <button className="weli-auth-submit" type="submit" disabled={busy}>{busy?"Traitement...":tab==="register"?"Créer mon compte":"Se connecter"}</button>
+      </form>
+      <p className="weli-auth-privacy">La confirmation du compte se fait par e-mail. Le téléphone est conservé comme contact ; la connexion par téléphone sera activée après vérification de sa propriété.</p>
+    </section>
+  </div>;
+}
