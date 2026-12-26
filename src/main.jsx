@@ -158,7 +158,7 @@ function App(){
    </aside>
    <div className="weli-space-content">
     <header className="weli-space-top"><div><span>ESPACE PERSONNEL</span><h1>{({overview:"Vue d’ensemble",projects:"Mes projets",wallet:"Mon portefeuille",deposits:"Approvisionnements",history:"Historique",profile:"Mon profil"})[accountTab]}</h1></div><span className="weli-space-secure">● Compte sécurisé</span></header>
-    {#if accountTab==="overview"}
+    {accountTab==="overview"&&<>
      <div className="weli-space-welcome"><div><span>BIENVENUE SUR WELI</span><h2>Votre espace d’investissement</h2><p>Retrouvez ici votre portefeuille, vos projets et les activités de votre compte.</p></div><span className="weli-space-welcome-mark">W</span></div>
      <div className="weli-space-metrics">
       <article><small>Solde disponible</small><b>{walletLoading?"…":walletError?"Indisponible":formatWalletAmount(wallet?.balance_xof,wallet?.currency_code||"XOF")}</b><span>Portefeuille WELI</span></article>
@@ -167,9 +167,9 @@ function App(){
      </div>
      <div className="weli-space-panels"><article className="weli-space-panel"><div className="weli-space-panel-heading"><div><span>PORTEFEUILLE</span><h3>Situation du compte</h3></div><button onClick={()=>setAccountTab("wallet")}>Voir le détail →</button></div><p>{walletError?"Le solde ne peut pas être chargé actuellement.":wallet?.activated?"Votre compte est activé.":"Votre compte est en attente de validation par l’équipe WELI."}</p></article><article className="weli-space-panel"><div className="weli-space-panel-heading"><div><span>PROJETS</span><h3>Mes participations</h3></div><button onClick={()=>setAccountTab("projects")}>Consulter →</button></div><p>Aucune participation n’est affichée pour le moment.</p></article></div>
      <div className="weli-space-panel weli-space-recent"><div className="weli-space-panel-heading"><div><span>ACTIVITÉ DU COMPTE</span><h3>Derniers approvisionnements</h3></div><button onClick={()=>setAccountTab("deposits")}>Tout voir →</button></div>{depositRequests.length===0?<p>Aucune déclaration récente.</p>:depositRequests.slice(0,3).map(item=><div className="weli-space-activity" key={item.id}><div><b>{formatWalletAmount(item.amount_xof,"XOF")}</b><small>{paymentMethodLabel(item.payment_method)} · {new Date(item.created_at).toLocaleDateString("fr-FR")}</small></div><span className={"deposit-state state-"+item.status}>{depositStatusLabel(item.status)}</span></div>)}</div>
-    {:else if accountTab==="wallet"}
+    </>}{accountTab==="wallet"&&<>
      <section className="weli-wallet-summary" aria-live="polite"><div className="weli-wallet-main"><span className="weli-wallet-label">MON PORTEFEUILLE WELI</span>{walletLoading?<strong>Chargement du solde…</strong>:walletError?<strong>Solde momentanément indisponible</strong>:wallet?.currency_code==="UNCONFIGURED"?<strong>Devise à configurer</strong>:<strong>{formatWalletAmount(wallet?.balance_xof,wallet?.currency_code||"XOF")}</strong>}</div>{wallet&&!walletError&&wallet.currency_code!=="UNCONFIGURED"&&<><div className="weli-wallet-detail"><span>Bonus de bienvenue</span><b>{formatWalletAmount(wallet.bonus_xof,wallet.currency_code)}</b></div><div className="weli-wallet-detail"><span>Approvisionnements confirmés</span><b>{formatWalletAmount(wallet.deposited_xof,wallet.currency_code)}</b></div><div className="weli-wallet-status"><b>{wallet.activated?"Compte activé":"En attente de validation WELI"}</b><span>{wallet.activated?"Fonctionnalités financières débloquées":"Activation après vérification de l’équipe WELI et au moins 2 000 FCFA de dépôts réels"}</span></div></>}</section>
-    {:else if accountTab==="deposits"}
+    </>}{accountTab==="deposits"&&<>
      <section className="weli-deposit-area">
     <div className="weli-deposit-intro"><span className="weli-wallet-label">APPROVISIONNEMENT</span><h2>Approvisionner mon portefeuille</h2><p>Effectuez votre transfert avec les coordonnées officielles communiquées par WELI, puis déclarez la référence de paiement. La déclaration seule ne crédite pas votre portefeuille.</p></div>
     <form className="weli-deposit-form" onSubmit={submitDepositRequest}>
@@ -183,13 +183,13 @@ function App(){
     </form>
     <div className="weli-deposit-history"><h3>Mes déclarations récentes</h3>{depositRequests.length===0?<p>Aucune déclaration pour le moment.</p>:depositRequests.map(item=><article key={item.id}><div><b>{formatWalletAmount(item.amount_xof,wallet?.currency_code||"XOF")}</b><small>{paymentMethodLabel(item.payment_method)} · Réf. {item.payment_reference}</small></div><span className={"deposit-state state-"+item.status}>{depositStatusLabel(item.status)}</span></article>)}</div>
   </section>
-    {:else if accountTab==="profile"}
+    </>}{accountTab==="profile"&&<>
      <section className="weli-member-profile"><div className="weli-member-avatar-actions"><div className="weli-member-avatar-edit"><span className="weli-member-avatar">{memberAvatar?<img src={memberAvatar} alt="Photo de profil"/>:<span>{(memberProfile?.first_name||member.email||"W").slice(0,1).toUpperCase()}</span>}</span><details className="weli-photo-menu"><summary>{avatarBusy?"Envoi…":"Modifier la photo"}</summary><div className="weli-photo-options"><label>Choisir dans la galerie<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{changeMemberAvatar(e.target.files?.[0]);e.target.value=""}} disabled={avatarBusy}/></label><button type="button" className="weli-photo-camera-option" onClick={openProfileCamera} disabled={avatarBusy}>Prendre une photo</button></div></details></div></div><div className="weli-member-identity"><span className="weli-wallet-label">MON PROFIL</span><h2>{[memberProfile?.first_name,memberProfile?.last_name].filter(Boolean).join(" ")||"Membre WELI"}</h2><strong className="weli-member-number">{memberProfile?.member_number||"Identifiant en préparation"}</strong><small>{[memberProfile?.city,memberProfile?.country].filter(Boolean).join(" · ")}</small>{avatarError&&<small className="weli-avatar-error" role="alert">{avatarError}</small>}</div></section>
-    {:else if accountTab==="projects"}
+    </>}{accountTab==="projects"&&<>
      <div className="weli-space-empty"><span>▦</span><h2>Mes projets</h2><p>Vos participations aux projets WELI apparaîtront ici dès qu’une participation sera enregistrée.</p><button onClick={()=>{setActiveView("home");setTimeout(()=>document.getElementById("opportunites")?.scrollIntoView({behavior:"smooth"}),50)}}>Découvrir les projets</button></div>
-    {:else if accountTab==="history"}
+    </>}{accountTab==="history"&&<>
      <div className="weli-space-empty"><span>◷</span><h2>Historique des opérations</h2><p>Les opérations financières validées apparaîtront ici. Aucune opération n’est actuellement disponible dans cet historique.</p><button onClick={()=>setAccountTab("deposits")}>Voir mes approvisionnements</button></div>
-    {/if}
+    </>}
    </div>
   </section>}
   {isWeliAdmin&&activeView==="admin"&&<section className="weli-admin-dashboard">
