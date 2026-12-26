@@ -63,6 +63,8 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
   const [form, setForm] = useState({ firstName:"", lastName:"", country:"Côte d’Ivoire", city:"", phone:"", dob:"", email:"", password:"", confirm:"" });
   const [photo, setPhoto] = useState(null);
   const [captcha, setCaptcha] = useState("");
+  const [acceptances, setAcceptances] = useState({ terms: false, risks: false, participation: false });
+  const allAccepted = acceptances.terms && acceptances.risks && acceptances.participation;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -81,6 +83,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError(""); setNotice("");
     try {
+      if (tab === "register" && !allAccepted) throw new Error("Tu dois accepter séparément les trois conditions avant de créer ton compte.");
       if (!captcha) throw new Error("Valide le contrôle anti-robot.");
       if (tab === "register") {
         if (!adult(form.dob)) throw new Error("L’inscription est réservée aux personnes âgées de 18 ans ou plus.");
@@ -99,7 +102,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
               first_name: form.firstName.trim(), last_name: form.lastName.trim(),
               country: form.country, city: form.city.trim(),
               phone: form.phone.replace(/[\s().-]/g,""),
-              date_of_birth: form.dob, terms_accepted: true, terms_version: "v1"
+              date_of_birth: form.dob, terms_accepted: acceptances.terms, risk_accepted: acceptances.risks, participation_accepted: acceptances.participation, terms_version: "v2"
             }
           }
         });
@@ -160,7 +163,12 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
         {tab==="register" && <>
           <label>Confirmer le mot de passe<input name="confirm" type="password" value={form.confirm} onChange={change} required minLength="8" autoComplete="new-password"/></label>
           <label className="weli-photo-field">Photo de profil<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setPhoto(e.target.files?.[0]||null)} required/><small>JPG, PNG ou WebP · 1,2 Mo maximum.</small></label>
-          <label className="weli-terms"><input type="checkbox" required/><span>J’accepte les <a href="/conditions-generales.html" target="_blank" rel="noreferrer">conditions générales d’utilisation</a> et confirme avoir au moins 18 ans.</span></label>
+          <div className="weli-acceptance-group" aria-label="Conditions obligatoires à accepter">
+            <p className="weli-acceptance-heading">Avant de créer ton compte, accepte les trois conditions :</p>
+            <label className="weli-terms"><input type="checkbox" checked={acceptances.terms} onChange={e=>setAcceptances(s=>({...s,terms:e.target.checked}))} required/><span>1. J’accepte les <a href="/conditions-generales.html" target="_blank" rel="noreferrer">conditions générales d’utilisation (CGU)</a> de WELI.</span></label>
+            <label className="weli-terms"><input type="checkbox" checked={acceptances.risks} onChange={e=>setAcceptances(s=>({...s,risks:e.target.checked}))} required/><span>2. Je reconnais qu’un investissement comporte un risque de perte partielle ou totale du capital et qu’aucun rendement n’est garanti.</span></label>
+            <label className="weli-terms"><input type="checkbox" checked={acceptances.participation} onChange={e=>setAcceptances(s=>({...s,participation:e.target.checked}))} required/><span>3. Je confirme avoir lu et compris les informations et conditions de WELI et créer mon compte de manière libre et volontaire.</span></label>
+          </div>
         </>}
         <Captcha onToken={setCaptcha}/>
         {error && <p className="weli-auth-error" role="alert">{error}</p>}
