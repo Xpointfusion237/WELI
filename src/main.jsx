@@ -70,7 +70,22 @@ function App(){
   const completeSocialRegistration=async user=>{
    if(!user||oauthCompletionRef.current)return;
    const stored=localStorage.getItem("weli_oauth_registration_v2");
-   if(!stored){setMember(user);return;}
+   if(!stored){
+    oauthCompletionRef.current=true;
+    try{
+     const {data:existingProfile,error:profileLookupError}=await supabase.from("profiles").select("id").eq("id",user.id).maybeSingle();
+     if(profileLookupError)throw profileLookupError;
+     if(!existingProfile){
+      await supabase.auth.signOut();
+      if(alive){setMember(null);setAuthMode("register");setAuthOpen(true);window.alert("Aucun compte WELI n’est associé à ce profil social. Choisis d’abord Inscription pour créer ton compte.");}
+     }else if(alive){setMember(user);}
+    }catch(error){
+     console.error("WELI social login:",error);
+     await supabase.auth.signOut();
+     if(alive){setMember(null);window.alert(error.message||"Impossible de vérifier ce compte WELI.");}
+    }finally{oauthCompletionRef.current=false;}
+    return;
+   }
    oauthCompletionRef.current=true;
    try{
     const details=JSON.parse(stored);
