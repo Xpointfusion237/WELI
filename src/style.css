@@ -622,3 +622,34 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-admin-support-reply textarea{width:100%;border:1px solid #d5dde5;border-radius:10px;padding:10px;font:inherit}
 .weli-admin-tabs{flex-wrap:wrap}
 @media(max-width:640px){.weli-referral-card{padding:18px}.weli-referral-card strong{font-size:22px}.weli-doc-actions{align-items:flex-start;flex-direction:column}}
+
+
+/* Navigation membre : retour, notifications et raccourcis */
+.weli-space-heading{display:flex;align-items:center;gap:15px;min-width:0}
+.weli-back-button{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;min-height:38px;padding:8px 12px;border:1px solid #dce6df;border-radius:10px;background:#fff;color:#244b3d;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.weli-back-button:hover{background:#f0f6f1;border-color:#b9d4c2}
+.weli-space-top-actions{display:flex;align-items:center;gap:15px}
+.weli-notification-bell{position:relative;width:42px;height:42px;display:grid;place-items:center;border:1px solid #e0e9e3;border-radius:12px;background:#fff;color:#173f32;font-size:22px;cursor:pointer}
+.weli-notification-bell:hover{background:#f0f6f1}
+.weli-notification-bell i{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:2px solid #f6f8f7;border-radius:20px;background:#e44c43;color:#fff;font-size:9px;font-style:normal;font-weight:800}
+.weli-file-completion{margin:16px 0;padding:19px 21px;border:1px solid #e2eae4;border-radius:14px;background:#fff}
+.weli-file-completion-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.weli-file-completion-head>div>span{font-size:9px;letter-spacing:1.3px;font-weight:850;color:#849188}
+.weli-file-completion-head h3{margin:5px 0 0;color:#183d30;font-size:17px}
+.weli-file-completion-head>b{color:#102b50;font-size:20px;white-space:nowrap}
+.weli-file-progress{height:7px;margin:15px 0;background:#edf2ee;border-radius:10px;overflow:hidden}
+.weli-file-progress span{display:block;height:100%;border-radius:10px;background:#35b84a;transition:width .25s ease}
+.weli-file-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.weli-file-checks button{display:flex;align-items:center;gap:10px;min-width:0;padding:11px;border:1px solid #edf1ee;border-radius:10px;background:#fbfcfb;color:#52645a;text-align:left;cursor:pointer}
+.weli-file-checks button>span:first-child{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:50%;background:#f0f2f1;color:#7a8980;font-weight:800}
+.weli-file-checks button>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.weli-file-checks b{font-size:11px;color:#294b3b}
+.weli-file-checks small{font-size:9px;color:#7b8981;line-height:1.4}
+.weli-file-checks i{font-style:normal;color:#8a9990}
+.weli-file-checks button.is-done{border-color:#dcece0;background:#f5faf6}
+.weli-file-checks button.is-done>span:first-child{background:#e1f3e5;color:#168044}
+.weli-space-quick-actions,.weli-wallet-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.weli-space-quick-actions button,.weli-wallet-actions button{min-height:42px;padding:10px 16px;border:1px solid #dbe7df;border-radius:10px;background:#fff;color:#173f32;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.weli-space-quick-actions button:first-child,.weli-wallet-actions button:first-child{border-color:#102b50;background:#102b50;color:#fff}
+.weli-space-quick-actions button:hover,.weli-wallet-actions button:hover{filter:brightness(.97);transform:translateY(-1px)}
+@media(max-width:640px){.weli-space-heading{align-items:flex-start;gap:9px}.weli-back-button{min-height:34px;padding:7px 9px;font-size:10px}.weli-space-top-actions{gap:8px}.weli-notification-bell{width:36px;height:36px}.weli-space-secure{font-size:8px;white-space:normal;text-align:right}.weli-file-completion{padding:15px}.weli-file-checks{grid-template-columns:1fr}.weli-space-quick-actions{display:grid;grid-template-columns:1fr}.weli-space-quick-actions button{width:100%}.weli-wallet-actions button{flex:1}}
