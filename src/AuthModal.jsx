@@ -111,8 +111,28 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError(""); setNotice("");
     try {
-      if (tab === "register" && !allAccepted) throw new Error("Tu dois accepter séparément les trois conditions avant de créer ton compte.");
       if (!captcha) throw new Error("Valide le contrôle anti-robot.");
+      if (tab === "forgot") {
+        if (!form.email.trim()) throw new Error("Saisis ton adresse e-mail.");
+        const { error: resetError } = await supabase.auth.resetPasswordForEmail(form.email.trim(), {
+          redirectTo: window.location.origin,
+          captchaToken: captcha
+        });
+        if (resetError) throw resetError;
+        setNotice("Si un compte WELI correspond à cette adresse, un e-mail de récupération vient d’être envoyé. Vérifie aussi tes courriers indésirables.");
+        return;
+      }
+      if (tab === "reset") {
+        if (form.password.length < 8) throw new Error("Le nouveau mot de passe doit contenir au moins 8 caractères.");
+        if (form.password !== form.confirm) throw new Error("Les deux mots de passe ne correspondent pas.");
+        const { error: updateError } = await supabase.auth.updateUser({ password: form.password });
+        if (updateError) throw updateError;
+        setForm(s => ({ ...s, password: "", confirm: "" }));
+        setNotice("Mot de passe modifié. Tu peux maintenant te connecter avec ton nouveau mot de passe.");
+        setTab("login");
+        return;
+      }
+      if (tab === "register" && !allAccepted) throw new Error("Tu dois accepter séparément les trois conditions avant de créer ton compte.");
       if (tab === "register") {
         if (!adult(form.dob)) throw new Error("L’inscription est réservée aux personnes âgées de 18 ans ou plus.");
         if (form.password.length < 8) throw new Error("Le mot de passe doit contenir au moins 8 caractères.");
@@ -165,12 +185,12 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
       <button className="weli-auth-close" type="button" onClick={onClose} aria-label="Fermer">×</button>
       <div className="weli-auth-brand">WELI</div>
       <p className="weli-auth-kicker">INVESTIR ENSEMBLE · GRANDIR ENSEMBLE</p>
-      <h2 id="weli-auth-title">{tab==="register"?"Créer votre compte":"Accéder à votre espace"}</h2>
-      <p className="weli-auth-intro">{tab==="register"?"Inscris-toi pour accéder aux services WELI.":"Connecte-toi avec ton adresse e-mail et ton mot de passe."}</p>
-      <div className="weli-auth-tabs">
+      <h2 id="weli-auth-title">{tab==="register"?"Créer votre compte":tab==="forgot"?"Récupérer le mot de passe":tab==="reset"?"Nouveau mot de passe":"Accéder à votre espace"}</h2>
+      <p className="weli-auth-intro">{tab==="register"?"Inscris-toi pour accéder aux services WELI.":tab==="forgot"?"Indique l’adresse e-mail associée à ton compte WELI.":tab==="reset"?"Choisis un nouveau mot de passe sécurisé.":"Connecte-toi avec ton adresse e-mail et ton mot de passe."}</p>
+      {(tab==="login"||tab==="register")&&<div className="weli-auth-tabs">
         <button type="button" className={tab==="login"?"active":""} onClick={()=>switchTab("login")}>Connexion</button>
         <button type="button" className={tab==="register"?"active":""} onClick={()=>switchTab("register")}>Inscription</button>
-      </div>
+      </div>}
       <form className="weli-auth-form" onSubmit={submit}>
         {tab==="register" && <>
           <div className="weli-auth-two">
@@ -186,10 +206,11 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
             <label>Date de naissance<input name="dob" type="date" value={form.dob} onChange={change} required/></label>
           </div>
         </>}
-        <label>Adresse e-mail<input name="email" type="email" value={form.email} onChange={change} required autoComplete="email" placeholder="exemple@email.com"/></label>
-        <label>Mot de passe<input name="password" type="password" value={form.password} onChange={change} required minLength="8" autoComplete={tab==="register"?"new-password":"current-password"}/></label>
+        {tab!=="reset"&&<label>Adresse e-mail<input name="email" type="email" value={form.email} onChange={change} required autoComplete="email" placeholder="exemple@email.com"/></label>}
+        {(tab==="login"||tab==="register"||tab==="reset")&&<label>{tab==="reset"?"Nouveau mot de passe":"Mot de passe"}<input name="password" type="password" value={form.password} onChange={change} required minLength="8" autoComplete={tab==="login"?"current-password":"new-password"}/></label>}
+        {(tab==="register"||tab==="reset")&&<label>Confirmer le mot de passe<input name="confirm" type="password" value={form.confirm} onChange={change} required minLength="8" autoComplete="new-password"/></label>}
+        {tab==="login"&&<button type="button" className="weli-forgot-link" onClick={()=>switchTab("forgot")}>Mot de passe oublié ?</button>}
         {tab==="register" && <>
-          <label>Confirmer le mot de passe<input name="confirm" type="password" value={form.confirm} onChange={change} required minLength="8" autoComplete="new-password"/></label>
           <label className="weli-photo-field">Photo de profil<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setPhoto(e.target.files?.[0]||null)} required/><small>JPG, PNG ou WebP · 1,2 Mo maximum.</small></label>
           <div className="weli-acceptance-group" aria-label="Conditions obligatoires à accepter">
             <p className="weli-acceptance-heading">Avant de créer ton compte, accepte les trois conditions :</p>
@@ -207,10 +228,11 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
             </div>
           </div>
         </>}
-        <Captcha onToken={setCaptcha}/>
+        {(tab==="login"||tab==="register"||tab==="forgot")&&<Captcha onToken={setCaptcha}/>}
         {error && <p className="weli-auth-error" role="alert">{error}</p>}
         {notice && <p className="weli-auth-success" role="status">{notice}</p>}
-        <button className="weli-auth-submit" type="submit" disabled={busy}>{busy?"Traitement...":tab==="register"?"Créer mon compte":"Se connecter"}</button>
+        <button className="weli-auth-submit" type="submit" disabled={busy}>{busy?"Traitement...":tab==="register"?"Créer mon compte":tab==="forgot"?"Envoyer le lien":tab==="reset"?"Enregistrer le nouveau mot de passe":"Se connecter"}</button>
+        {(tab==="forgot"||tab==="reset")&&<button type="button" className="weli-forgot-link" onClick={()=>switchTab("login")}>Retour à la connexion</button>}
       </form>
       <p className="weli-auth-privacy">Les inscriptions par e-mail nécessitent une confirmation de l’adresse. Les inscriptions sociales passent par le fournisseur choisi. Le téléphone reste un contact à vérifier.</p>
     </section>
