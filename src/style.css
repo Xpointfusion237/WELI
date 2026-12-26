@@ -459,3 +459,17 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-member-camera-edit input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .weli-member-camera-edit:focus-within{outline:3px solid #dcebe1;outline-offset:2px}
 @media(max-width:640px){.weli-member-avatar-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}.weli-member-camera-edit{min-height:38px}}
+
+
+/* Menu discret de modification de la photo */
+.weli-member-avatar-actions{display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.weli-member-avatar-edit{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none;color:#315b83;font-size:12px;font-weight:650}
+.weli-photo-menu{position:relative;text-align:center}
+.weli-photo-menu summary{list-style:none;cursor:pointer;color:#315b83;font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.weli-photo-menu summary::-webkit-details-marker{display:none}
+.weli-photo-options{position:absolute;z-index:20;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:190px;padding:6px;background:#fff;border:1px solid #dce5e0;border-radius:10px;box-shadow:0 6px 20px rgba(16,43,80,.12);display:grid;gap:3px}
+.weli-photo-options label{display:block;padding:10px 8px;border-radius:7px;color:#102b50;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.weli-photo-options label:hover{background:#f3f6f4}
+.weli-photo-options input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.weli-photo-options label:focus-within{outline:2px solid #315b83}
+@media(max-width:640px){.weli-member-avatar-actions{width:auto;justify-content:center}}
