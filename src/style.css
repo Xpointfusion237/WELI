@@ -605,3 +605,20 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-member-transactions th,.weli-member-transactions td{padding:13px 15px;text-align:left;border-bottom:1px solid #edf0f3;font-size:13px}
 .weli-member-transactions th{color:#526579;background:#f7f9fb}
 @media(max-width:640px){.weli-account-form{padding:18px}.weli-account-grid{grid-template-columns:1fr}.weli-member-project-list article,.weli-member-notifications article{flex-direction:column}.weli-space-section-intro h2{font-size:21px}}
+
+/* WELI - assistance, parrainage, documents et changement d'e-mail */
+.weli-account-subform{border-top:1px solid #e8edf1;padding-top:18px;display:grid;gap:13px}
+.weli-account-subform h3{margin:0;color:#102b50}
+.weli-account-subform label{display:grid;gap:7px;font-weight:600;color:#25364a}
+.weli-account-subform input{border:1px solid #d5dde5;border-radius:10px;padding:12px;font:inherit}
+.weli-referral-card{background:#f4f8f5;border:1px solid #dce9df;border-radius:18px;padding:24px;display:grid;gap:12px;max-width:680px}
+.weli-referral-card small{color:#65778a;line-height:1.5}
+.weli-referral-card strong{font-size:27px;letter-spacing:1.5px;color:#102b50}
+.weli-referral-card button,.weli-doc-actions button,.weli-admin-support-reply button{justify-self:start;background:#102b50;color:#fff;border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+.weli-support-reply{margin-top:12px;padding:14px;background:#f3f7f4;border-radius:12px}
+.weli-support-reply p{margin:7px 0}
+.weli-doc-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.weli-admin-support-reply{display:grid;gap:8px;min-width:min(340px,100%)}
+.weli-admin-support-reply textarea{width:100%;border:1px solid #d5dde5;border-radius:10px;padding:10px;font:inherit}
+.weli-admin-tabs{flex-wrap:wrap}
+@media(max-width:640px){.weli-referral-card{padding:18px}.weli-referral-card strong{font-size:22px}.weli-doc-actions{align-items:flex-start;flex-direction:column}}
