@@ -103,8 +103,9 @@ function App(){
    }finally{oauthCompletionRef.current=false;}
   };
   supabase.auth.getUser().then(({data})=>{if(!alive)return;if(data.user)completeSocialRegistration(data.user);else setMember(null);});
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{
    const user=session?.user||null;
+   if(event==="PASSWORD_RECOVERY"){setMember(user);setAuthMode("reset");setAuthOpen(true);setActiveView("home");return;}
    if(user&&localStorage.getItem("weli_oauth_registration_v2"))window.setTimeout(()=>completeSocialRegistration(user),0);
    else setMember(user);
    if(user&&!localStorage.getItem("weli_oauth_registration_v2"))window.setTimeout(()=>uploadPendingAvatarForUser(user.id).catch(error=>console.warn("WELI avatar upload:",error)),0);
