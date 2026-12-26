@@ -443,3 +443,10 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-change-account{border:1px solid #d7e1dc;background:#fff;color:#102b50;border-radius:10px;padding:11px 15px;font-weight:650;cursor:pointer;white-space:nowrap}
 .weli-change-account:hover{background:#f3f7f4}
 @media(max-width:640px){.weli-member-profile{margin:20px 14px 16px;padding:16px;gap:12px;flex-wrap:wrap}.weli-member-avatar{width:60px;height:60px;flex-basis:60px}.weli-member-identity{flex:1 1 calc(100% - 76px)}.weli-change-account{width:100%}}
+
+/* Profil WELI : photo modifiable et identifiant membre */
+.weli-member-avatar-edit{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;flex:0 0 90px;color:#315b83;font-size:12px;font-weight:650}
+.weli-member-avatar-edit input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.weli-member-avatar-edit:hover .weli-member-avatar{outline:3px solid #dcebe1}
+.weli-member-number{display:block;color:#102b50;font-size:14px;letter-spacing:1.4px;margin:7px 0}
+.weli-avatar-error{display:block;color:#b42318;margin-top:5px}
