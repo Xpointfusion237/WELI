@@ -85,12 +85,12 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
     if (!allAccepted) { setError("Coche les trois conditions obligatoires avant de continuer."); return; }
     if (!adult(form.dob)) { setError("L’inscription est réservée aux personnes âgées de 18 ans ou plus."); return; }
     if (!form.firstName.trim() || !form.lastName.trim() || !form.city.trim()) { setError("Renseigne ton nom, prénom et ta ville avant de continuer."); return; }
-    if (!/^\\+?[0-9]{8,15}$/.test(form.phone.replace(/[\\s().-]/g, ""))) { setError("Numéro de téléphone invalide."); return; }
+    if (!/^\+?[0-9]{8,15}$/.test(form.phone.replace(/[\s().-]/g, ""))) { setError("Numéro de téléphone invalide."); return; }
     setBusy(true);
     const pending = {
       firstName: form.firstName.trim(), lastName: form.lastName.trim(),
       country: form.country, city: form.city.trim(),
-      phone: form.phone.replace(/[\\s().-]/g, ""), dob: form.dob,
+      phone: form.phone.replace(/[\s().-]/g, ""), dob: form.dob,
       termsAccepted: acceptances.terms, riskAccepted: acceptances.risks,
       participationAccepted: acceptances.participation, termsVersion: "v2"
     };
