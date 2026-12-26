@@ -80,6 +80,20 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
   const change = e => setForm(s => ({ ...s, [e.target.name]: e.target.value }));
   const switchTab = next => { setTab(next); setError(""); setNotice(""); setCaptcha(""); setAcceptances({ terms: false, risks: false, participation: false }); };
 
+  async function startSocialLogin(provider) {
+    setError(""); setNotice(""); setBusy(true);
+    try {
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: window.location.origin }
+      });
+      if (oauthError) throw oauthError;
+    } catch (err) {
+      setError(err.message || "Connexion sociale indisponible.");
+      setBusy(false);
+    }
+  }
+
   async function startSocialRegistration(provider) {
     setError(""); setNotice("");
     if (!allAccepted) { setError("Coche les trois conditions obligatoires avant de continuer."); return; }
@@ -210,6 +224,14 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
         {(tab==="login"||tab==="register"||tab==="reset")&&<label>{tab==="reset"?"Nouveau mot de passe":"Mot de passe"}<input name="password" type="password" value={form.password} onChange={change} required minLength="8" autoComplete={tab==="login"?"current-password":"new-password"}/></label>}
         {(tab==="register"||tab==="reset")&&<label>Confirmer le mot de passe<input name="confirm" type="password" value={form.confirm} onChange={change} required minLength="8" autoComplete="new-password"/></label>}
         {tab==="login"&&<button type="button" className="weli-forgot-link" onClick={()=>switchTab("forgot")}>Mot de passe oublié ?</button>}
+        {tab==="login"&&<div className="weli-social-signup">
+          <p>Ou se connecter avec</p>
+          <div className="weli-social-buttons">
+            <button type="button" onClick={()=>startSocialLogin("google")} disabled={busy}>Google</button>
+            <button type="button" onClick={()=>startSocialLogin("facebook")} disabled={busy}>Facebook</button>
+            <button type="button" onClick={()=>startSocialLogin("linkedin_oidc")} disabled={busy}>LinkedIn</button>
+          </div>
+        </div>}
         {tab==="register" && <>
           <label className="weli-photo-field">Photo de profil<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setPhoto(e.target.files?.[0]||null)} required/><small>JPG, PNG ou WebP · 1,2 Mo maximum.</small></label>
           <div className="weli-acceptance-group" aria-label="Conditions obligatoires à accepter">
