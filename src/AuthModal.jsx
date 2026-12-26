@@ -80,6 +80,34 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
   const change = e => setForm(s => ({ ...s, [e.target.name]: e.target.value }));
   const switchTab = next => { setTab(next); setError(""); setNotice(""); setCaptcha(""); };
 
+  async function startSocialRegistration(provider) {
+    setError(""); setNotice("");
+    if (!allAccepted) { setError("Coche les trois conditions obligatoires avant de continuer."); return; }
+    if (!adult(form.dob)) { setError("L’inscription est réservée aux personnes âgées de 18 ans ou plus."); return; }
+    if (!form.firstName.trim() || !form.lastName.trim() || !form.city.trim()) { setError("Renseigne ton nom, prénom et ta ville avant de continuer."); return; }
+    if (!/^\\+?[0-9]{8,15}$/.test(form.phone.replace(/[\\s().-]/g, ""))) { setError("Numéro de téléphone invalide."); return; }
+    setBusy(true);
+    const pending = {
+      firstName: form.firstName.trim(), lastName: form.lastName.trim(),
+      country: form.country, city: form.city.trim(),
+      phone: form.phone.replace(/[\\s().-]/g, ""), dob: form.dob,
+      termsAccepted: acceptances.terms, riskAccepted: acceptances.risks,
+      participationAccepted: acceptances.participation, termsVersion: "v2"
+    };
+    try {
+      localStorage.setItem("weli_oauth_registration_v2", JSON.stringify(pending));
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: window.location.origin }
+      });
+      if (oauthError) throw oauthError;
+    } catch (err) {
+      localStorage.removeItem("weli_oauth_registration_v2");
+      setError(err.message || "Connexion sociale indisponible.");
+      setBusy(false);
+    }
+  }
+
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError(""); setNotice("");
     try {
@@ -168,6 +196,15 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
             <label className="weli-terms"><input type="checkbox" checked={acceptances.terms} onChange={e=>setAcceptances(s=>({...s,terms:e.target.checked}))} required/><span>1. J’accepte les <a href="/conditions-generales.html" target="_blank" rel="noreferrer">conditions générales d’utilisation (CGU)</a> de WELI.</span></label>
             <label className="weli-terms"><input type="checkbox" checked={acceptances.risks} onChange={e=>setAcceptances(s=>({...s,risks:e.target.checked}))} required/><span>2. Je reconnais qu’un investissement comporte un risque de perte partielle ou totale du capital et qu’aucun rendement n’est garanti.</span></label>
             <label className="weli-terms"><input type="checkbox" checked={acceptances.participation} onChange={e=>setAcceptances(s=>({...s,participation:e.target.checked}))} required/><span>3. Je confirme avoir lu et compris les informations et conditions de WELI et créer mon compte de manière libre et volontaire.</span></label>
+          </div>
+          <div className="weli-social-signup">
+            <p>Ou continuer avec un compte social</p>
+            <small>Renseigne d’abord les champs personnels et accepte les trois conditions. L’adresse e-mail sera récupérée auprès du fournisseur.</small>
+            <div className="weli-social-buttons">
+              <button type="button" onClick={()=>startSocialRegistration("google")} disabled={busy}>Continuer avec Google</button>
+              <button type="button" onClick={()=>startSocialRegistration("facebook")} disabled={busy}>Continuer avec Facebook</button>
+              <button type="button" onClick={()=>startSocialRegistration("linkedin_oidc")} disabled={busy}>Continuer avec LinkedIn</button>
+            </div>
           </div>
         </>}
         <Captcha onToken={setCaptcha}/>
