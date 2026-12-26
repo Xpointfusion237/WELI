@@ -689,3 +689,50 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-space-welcome-mark img{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:900px){.weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.weli-footer-brand{grid-column:1/-1}}
 @media(max-width:600px){.weli-site-footer{margin-top:45px;padding:38px 20px 20px}.weli-footer-main{grid-template-columns:1fr 1fr;gap:25px 18px}.weli-footer-brand{grid-column:1/-1}.weli-footer-notices{grid-template-columns:1fr;gap:18px}.weli-footer-bottom{align-items:flex-start;flex-direction:column}.weli-space-welcome-mark{width:82px;height:62px}}
+
+
+/* WELI global language and appearance controls */
+.weli-global-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto;margin-right:18px}
+.weli-language-control select{height:36px;min-width:58px;padding:0 9px;border:1px solid #dce4e8;border-radius:9px;background:#fff;color:#183348;font-size:11px;font-weight:800;cursor:pointer}
+.weli-theme-toggle{width:36px;height:36px;border:1px solid #dce4e8;border-radius:50%;background:#fff;color:#173b50;font-size:19px;display:grid;place-items:center;cursor:pointer}
+.weli-theme-toggle:hover{background:#f1f5f7}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:640px){.weli-global-controls{margin:0 8px 0 auto;gap:6px}.weli-language-control select{height:33px;min-width:50px;padding:0 6px}.weli-theme-toggle{width:33px;height:33px}.hamburger{flex:0 0 34px}}
+/* Dark appearance */
+html[data-theme="dark"],html[data-theme="dark"] body{background:#101820;color:#e6edf3;color-scheme:dark}
+html[data-theme="dark"] .page{background:#101820;color:#e6edf3}
+html[data-theme="dark"] .header{background:#15212c;border-color:#293744}
+html[data-theme="dark"] .nav{color:#c1ccd5}
+html[data-theme="dark"] .nav a.active,html[data-theme="dark"] .nav .login{color:#f1f5f8}
+html[data-theme="dark"] .hamburger span{background:#e6edf3}
+html[data-theme="dark"] .weli-language-control select,html[data-theme="dark"] .weli-theme-toggle{background:#22313e;border-color:#3b4b59;color:#f3f6f8}
+html[data-theme="dark"] .intro-section,html[data-theme="dark"] .sectors-section,html[data-theme="dark"] .selection-section{background:#101820}
+html[data-theme="dark"] .why-section,html[data-theme="dark"] .listing,html[data-theme="dark"] .how{background:#15212c}
+html[data-theme="dark"] .intro-grid h2,html[data-theme="dark"] .why-section h2,html[data-theme="dark"] .section-heading-row h2,html[data-theme="dark"] .selection-copy h2,html[data-theme="dark"] .how h2{color:#edf3f6}
+html[data-theme="dark"] .intro-grid p,html[data-theme="dark"] .section-heading-row p,html[data-theme="dark"] .selection-copy p,html[data-theme="dark"] .how-intro,html[data-theme="dark"] .how-grid p{color:#b2bec8}
+html[data-theme="dark"] .benefit-grid article,html[data-theme="dark"] .project-card,html[data-theme="dark"] .sector-card,html[data-theme="dark"] .how-grid>div,html[data-theme="dark"] .selection-panel{background:#1c2a36;border-color:#334452;box-shadow:none}
+html[data-theme="dark"] .benefit-grid h3,html[data-theme="dark"] .sector-card h3,html[data-theme="dark"] .how-grid strong,html[data-theme="dark"] .selection-step strong,html[data-theme="dark"] .project-body h3{color:#edf3f6}
+html[data-theme="dark"] .benefit-grid p,html[data-theme="dark"] .benefit-footnote,html[data-theme="dark"] .sector-card p,html[data-theme="dark"] .selection-step small,html[data-theme="dark"] .project-desc,html[data-theme="dark"] .project-stats small,html[data-theme="dark"] .listing-subtitle{color:#aab8c2}
+html[data-theme="dark"] .selection-panel-top,html[data-theme="dark"] .selection-step{border-color:#354653;color:#c0ccd4}
+html[data-theme="dark"] .selection-step>b,html[data-theme="dark"] .sector-icon{background:#263e39;color:#8bd4a5}
+html[data-theme="dark"] .tools select,html[data-theme="dark"] .search,html[data-theme="dark"] .search input,html[data-theme="dark"] .mobile-filter select,html[data-theme="dark"] .mobile-filter input{background:#1c2a36;border-color:#3a4a57;color:#e6edf3}
+html[data-theme="dark"] .search span,html[data-theme="dark"] .country,html[data-theme="dark"] .project-stats strong,html[data-theme="dark"] .raised-line strong{color:#dce5eb}
+html[data-theme="dark"] .notice{background:#26333e;color:#c0cbd3}
+html[data-theme="dark"] .weli-site-footer{background:#0c1721}
+html[data-theme="dark"] .weli-member-space{background:#15212c;border-color:#334452}
+html[data-theme="dark"] .weli-space-sidebar,html[data-theme="dark"] .weli-space-content{background:#15212c;color:#e6edf3}
+html[data-theme="dark"] .weli-space-sidebar{border-color:#334452}
+html[data-theme="dark"] .weli-space-top h1,html[data-theme="dark"] .weli-space-panel-heading h3,html[data-theme="dark"] .weli-space-metrics b,html[data-theme="dark"] .weli-file-completion-head h3,html[data-theme="dark"] .weli-file-checks b,html[data-theme="dark"] .weli-space-activity b{color:#edf3f6}
+html[data-theme="dark"] .weli-space-metrics article,html[data-theme="dark"] .weli-space-panel,html[data-theme="dark"] .weli-space-empty,html[data-theme="dark"] .weli-file-completion,html[data-theme="dark"] .weli-withdrawal-history,html[data-theme="dark"] .weli-account-form,html[data-theme="dark"] .weli-member-project-list article,html[data-theme="dark"] .weli-member-notifications article,html[data-theme="dark"] .weli-member-transactions,html[data-theme="dark"] .weli-withdrawal-form{background:#1c2a36;border-color:#354653;color:#e6edf3}
+html[data-theme="dark"] .weli-space-metrics small,html[data-theme="dark"] .weli-space-metrics article>span,html[data-theme="dark"] .weli-space-panel>p,html[data-theme="dark"] .weli-space-empty p,html[data-theme="dark"] .weli-account-note,html[data-theme="dark"] .weli-member-project-list small,html[data-theme="dark"] .weli-member-notifications small{color:#afbdc7}
+html[data-theme="dark"] .weli-account-form h3,html[data-theme="dark"] .weli-account-form label,html[data-theme="dark"] .weli-space-section-intro h2{color:#edf3f6}
+html[data-theme="dark"] .weli-account-form input,html[data-theme="dark"] .weli-account-form select,html[data-theme="dark"] .weli-account-form textarea,html[data-theme="dark"] .weli-account-subform input,html[data-theme="dark"] .weli-admin-support-reply textarea{background:#111d27;border-color:#40515e;color:#edf3f6}
+html[data-theme="dark"] .weli-back-button,html[data-theme="dark"] .weli-notification-bell,html[data-theme="dark"] .weli-space-quick-actions button,html[data-theme="dark"] .weli-wallet-actions button,html[data-theme="dark"] .weli-member-notifications button{background:#22313e;border-color:#40515e;color:#e6edf3}
+html[data-theme="dark"] .weli-file-checks button{background:#1b2a35;border-color:#354653;color:#c5d0d8}
+html[data-theme="dark"] .weli-member-transactions th{background:#22313e;color:#dce5eb}
+html[data-theme="dark"] .weli-member-transactions td,html[data-theme="dark"] .weli-member-transactions th{border-color:#354653}
+html[data-theme="dark"] .weli-referral-card,html[data-theme="dark"] .weli-support-reply{background:#1c302c;border-color:#365347}
+html[data-theme="dark"] .weli-project-status{background:#2a3945;color:#d5e0e7}
+html[data-theme="dark"] .weli-camera-modal,html[data-theme="dark"] .weli-admin-panel,html[data-theme="dark"] .weli-auth-modal{background:#1c2a36;color:#edf3f6;border-color:#354653}
+html[data-theme="dark"] .weli-camera-modal h2,html[data-theme="dark"] .weli-camera-modal p{color:#edf3f6}
+html[data-theme="dark"] .weli-site-footer .weli-footer-column a,html[data-theme="dark"] .weli-site-footer .weli-footer-column button{color:#d0dbe4}
