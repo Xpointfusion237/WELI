@@ -111,7 +111,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError(""); setNotice("");
     try {
-      if (!captcha) throw new Error("Valide le contrôle anti-robot.");
+      if ((tab === "login" || tab === "register" || tab === "forgot") && !captcha) throw new Error("Valide le contrôle anti-robot.");
       if (tab === "forgot") {
         if (!form.email.trim()) throw new Error("Saisis ton adresse e-mail.");
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(form.email.trim(), {
