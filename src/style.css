@@ -493,3 +493,11 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-camera-error-toast{position:fixed;z-index:3100;right:18px;bottom:18px;max-width:min(420px,calc(100vw - 36px));padding:13px 42px 13px 15px;border:1px solid #f0d0ca;border-radius:10px;background:#fff5f3;color:#922f22;font-size:12px;line-height:1.5;box-shadow:0 8px 30px #0002}
 .weli-camera-error-toast button{position:absolute;right:8px;top:7px;border:0;background:transparent;color:inherit;font-size:19px;cursor:pointer}
 @media(max-width:560px){.weli-camera-modal{padding:21px 16px}.weli-camera-actions{display:grid;grid-template-columns:1fr 1fr}.weli-camera-actions button{padding:10px 8px}}
+
+
+/* Trois consentements obligatoires à l'inscription WELI */
+.weli-acceptance-group{display:grid;gap:10px;margin:4px 0 2px;padding:14px;background:#f7faf8;border:1px solid #dfeae2;border-radius:12px}
+.weli-acceptance-heading{margin:0 0 2px;color:#102b50;font-size:12px;font-weight:800;line-height:1.45}
+.weli-acceptance-group .weli-terms{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:9px;margin:0;color:#40584d;font-size:11px;line-height:1.55}
+.weli-acceptance-group .weli-terms input{width:16px;height:16px;margin:1px 0 0;accent-color:#0b725e}
+.weli-acceptance-group .weli-terms a{color:#0b725e;font-weight:750;text-decoration:underline;text-underline-offset:2px}
