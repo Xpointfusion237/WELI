@@ -90,7 +90,6 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
         if (!photo) throw new Error("Ajoute une photo de profil.");
         if (!["image/jpeg","image/png","image/webp"].includes(photo.type) || photo.size > 1200000) throw new Error("Photo JPG, PNG ou WebP de 1,2 Mo maximum.");
         const avatar = await new Promise((resolve,reject) => { const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=()=>reject(new Error("Lecture de la photo impossible.")); r.readAsDataURL(photo); });
-        localStorage.setItem("weli_pending_avatar", avatar);
         const { data, error: err } = await supabase.auth.signUp({
           email: form.email.trim(), password: form.password,
           options: {
@@ -106,10 +105,12 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
         });
         if (err) throw err;
         if (data.session && data.user) {
+          localStorage.setItem("weli_pending_avatar", avatar);
           await uploadPendingPhoto(data.user.id);
           onAuthenticated?.(data.user);
           setNotice("Compte créé et connecté.");
         } else {
+          localStorage.setItem("weli_pending_avatar", avatar);
           setNotice("Inscription enregistrée. Confirme ton adresse e-mail pour activer le compte. La photo sera enregistrée à ta première connexion sur cet appareil.");
         }
       } else {
