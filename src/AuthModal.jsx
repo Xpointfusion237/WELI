@@ -60,7 +60,7 @@ async function uploadPendingPhoto(userId) {
 
 export default function AuthModal({ mode, onClose, onAuthenticated }) {
   const [tab, setTab] = useState(mode || "login");
-  const [form, setForm] = useState({ firstName:"", lastName:"", country:"Côte d’Ivoire", city:"", phone:"", dob:"", email:"", password:"", confirm:"" });
+  const [form, setForm] = useState(() => ({ firstName:"", lastName:"", country:"Côte d’Ivoire", city:"", phone:"", dob:"", email:"", password:"", confirm:"", referralCode:new URLSearchParams(window.location.search).get("ref")||"" }));
   const [photo, setPhoto] = useState(null);
   const [captcha, setCaptcha] = useState("");
   const [acceptances, setAcceptances] = useState({ terms: false, risks: false, participation: false });
@@ -106,7 +106,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
       country: form.country, city: form.city.trim(),
       phone: form.phone.replace(/[\s().-]/g, ""), dob: form.dob,
       termsAccepted: acceptances.terms, riskAccepted: acceptances.risks,
-      participationAccepted: acceptances.participation, termsVersion: "v2"
+      participationAccepted: acceptances.participation, termsVersion: "v2", referralCode:form.referralCode.trim().toUpperCase()
     };
     try {
       localStorage.setItem("weli_oauth_registration_v2", JSON.stringify(pending));
@@ -164,7 +164,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
               first_name: form.firstName.trim(), last_name: form.lastName.trim(),
               country: form.country, city: form.city.trim(),
               phone: form.phone.replace(/[\s().-]/g,""),
-              date_of_birth: form.dob, terms_accepted: acceptances.terms, risk_accepted: acceptances.risks, participation_accepted: acceptances.participation, terms_version: "v2"
+              date_of_birth: form.dob, terms_accepted: acceptances.terms, risk_accepted: acceptances.risks, participation_accepted: acceptances.participation, terms_version: "v2", referral_code: form.referralCode.trim().toUpperCase()
             }
           }
         });
@@ -215,6 +215,7 @@ export default function AuthModal({ mode, onClose, onAuthenticated }) {
             <label>Pays<select name="country" value={form.country} onChange={change}><option>Côte d’Ivoire</option><option>Burkina Faso</option><option>Mali</option><option>Sénégal</option><option>Guinée</option><option>Bénin</option><option>Togo</option><option>Niger</option><option>Cameroun</option><option>Gabon</option><option>Autre</option></select></label>
             <label>Ville<input name="city" value={form.city} onChange={change} required placeholder="Ex. Bouaké"/></label>
           </div>
+          <label>Code de parrainage (facultatif)<input name="referralCode" value={form.referralCode} onChange={change} maxLength="20" placeholder="Ex. WI00000001"/><small>Si un membre vous a invité, indiquez son code.</small></label>
           <div className="weli-auth-two">
             <label>Téléphone<input name="phone" value={form.phone} onChange={change} required inputMode="tel" placeholder="0700000000"/></label>
             <label>Date de naissance<input name="dob" type="date" value={form.dob} onChange={change} required/></label>
