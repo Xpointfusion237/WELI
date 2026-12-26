@@ -510,3 +510,6 @@ button,.nav a,.hero a,.footer-links a{transition:color .18s ease,background-colo
 .weli-social-buttons button:hover{border-color:#0b725e;background:#f4faf6}
 .weli-social-buttons button:disabled{opacity:.55;cursor:wait}
 @media(max-width:480px){.weli-social-buttons{grid-template-columns:1fr}.weli-social-buttons button{min-height:42px;font-size:11px}}
+
+/* WELI password recovery */
+.weli-forgot-link{display:block;width:100%;border:0;background:transparent;color:#245b91;font-size:12px;font-weight:700;text-align:right;padding:2px 0 8px;cursor:pointer}.weli-forgot-link:hover{text-decoration:underline}
