@@ -28,6 +28,20 @@ const sectors = [
   {icon:"🍽️",name:"Restauration",desc:"Restauration, alimentation et services."}
 ];
 
+
+async function uploadPendingAvatarForUser(userId){
+ const dataUrl=localStorage.getItem("weli_pending_avatar");
+ if(!dataUrl)return;
+ const blob=await (await fetch(dataUrl)).blob();
+ const ext=blob.type==="image/png"?"png":blob.type==="image/webp"?"webp":"jpg";
+ const path=userId+"/avatar."+ext;
+ const {error}=await supabase.storage.from("weli-profiles").upload(path,blob,{contentType:blob.type,upsert:true});
+ if(error)throw error;
+ const {error:profileError}=await supabase.from("profiles").update({avatar_path:path}).eq("id",userId);
+ if(profileError)throw profileError;
+ localStorage.removeItem("weli_pending_avatar");
+}
+
 function Logo(){return <img className="logo" src={LOGO} alt="WELI"/>}
 function ProjectCard({p}){return <article className="project-card"><div className="project-image"><img src={p.image} alt={p.name} loading="lazy" decoding="async"/><span className="image-status">Illustration</span></div><div className="project-body"><h3>{p.name}</h3><p className="project-desc">{p.desc}</p><div className="tags"><span className="tag tag-primary">{p.sector}</span><span className="tag tag-green">Exemple d’opération</span><span className="country">{p.flag} {p.country}</span></div><div className="raised-line"><strong>Statut</strong><b>Non ouvert</b></div><div className="progress"><span></span></div><div className="project-stats"><div><small>Budget indicatif</small><strong>{p.budget}</strong></div><div><small>Durée estimée</small><strong>{p.duration}</strong></div><div><small>Participants</small><strong>À définir</strong></div></div></div></article>}
 
@@ -40,7 +54,7 @@ function App(){
   return ()=>window.removeEventListener("scroll",updateVisibility);
  },[]);
  const backToTop=()=>window.scrollTo({top:0,behavior:"smooth"});
- useEffect(()=>{supabase.auth.getUser().then(({data})=>setMember(data.user||null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setMember(session?.user||null));return ()=>subscription.unsubscribe();},[]);
+ useEffect(()=>{let alive=true;supabase.auth.getUser().then(async({data})=>{if(!alive)return;setMember(data.user||null);if(data.user){try{await uploadPendingAvatarForUser(data.user.id)}catch(error){console.warn("WELI avatar upload:",error)}}});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{setMember(session?.user||null);if(session?.user)window.setTimeout(()=>uploadPendingAvatarForUser(session.user.id).catch(error=>console.warn("WELI avatar upload:",error)),0)});return ()=>{alive=false;subscription.unsubscribe()};},[]);
  const openAuth=(mode)=>{setAuthMode(mode);setAuthOpen(true);setMenu(false)};
  const filtered=projects.filter(p=>(sector==="Tous"||p.sector===sector)&&(p.name+" "+p.desc+" "+p.sector).toLowerCase().includes(query.toLowerCase()));
  return <div className="page">
