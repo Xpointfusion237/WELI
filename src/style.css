@@ -809,3 +809,18 @@ html[data-theme="dark"] .weli-passport-summary b{color:#edf3f6}
 .weli-site-footer .weli-footer-notices p{overflow-wrap:anywhere}
 @media(max-width:900px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}.weli-site-footer .weli-footer-brand{grid-column:1/-1}}
 @media(max-width:600px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 18px}.weli-site-footer .weli-footer-notices{grid-template-columns:1fr!important;gap:18px}}
+
+/* WELI footer: expandable information items stay inside their own column */
+.weli-site-footer .weli-footer-main{grid-template-columns:minmax(190px,1.15fr) repeat(3,minmax(0,1fr))!important;align-items:start;gap:30px}
+.weli-site-footer .weli-footer-info{min-width:0}
+.weli-site-footer .weli-footer-info details{width:100%;border-bottom:1px solid rgba(199,212,227,.18);padding:0 0 9px;margin:0 0 9px}
+.weli-site-footer .weli-footer-info summary{display:block;position:relative;padding-right:18px;color:#c7d4e3;font-size:12px;line-height:1.5;cursor:pointer;list-style:none}
+.weli-site-footer .weli-footer-info summary::-webkit-details-marker{display:none}
+.weli-site-footer .weli-footer-info summary:after{content:"＋";position:absolute;right:0;top:0;color:#7fd69a}
+.weli-site-footer .weli-footer-info details[open] summary:after{content:"−"}
+.weli-site-footer .weli-footer-info summary:hover{color:#fff}
+.weli-site-footer .weli-footer-info details p{margin:9px 0 2px;color:#bdcada;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+html[dir="rtl"] .weli-site-footer .weli-footer-info summary{padding-right:0;padding-left:18px}
+html[dir="rtl"] .weli-site-footer .weli-footer-info summary:after{right:auto;left:0}
+@media(max-width:900px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}.weli-site-footer .weli-footer-brand{grid-column:1/-1}}
+@media(max-width:600px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 18px}}
