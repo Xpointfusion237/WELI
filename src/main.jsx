@@ -332,7 +332,6 @@ function App(){
     <div className="weli-footer-brand"><Logo/><p>Investir ensemble. Grandir ensemble.</p><span>Une plateforme pour découvrir des projets et accompagner des activités économiques.</span></div>
     <div className="weli-footer-column"><h3>Votre espace</h3><button type="button" onClick={()=>{setAuthMode("login");setAuthOpen(true)}}>Se connecter</button><button type="button" onClick={()=>{setAuthMode("register");setAuthOpen(true)}}>Créer un compte</button><a href="#opportunites">Découvrir les projets</a><a href="#porteurs">Proposer un projet</a></div>
     <div className="weli-footer-column"><h3>Découvrir WELI</h3><a href="#apropos">À propos de WELI</a><a href="#fonctionnement">Comment ça fonctionne</a><a href="#opportunites">Investir avec WELI</a><a href="#contact">Nous contacter</a></div>
-    <div className="weli-footer-column"><h3>Informations</h3><a href="#frais">Frais et conditions</a><a href="#risques">Risques liés à l’investissement</a><a href="#conditions">Conditions d’utilisation</a><a href="#donnees">Protection des données</a><a href="#reclamations">Réclamations et assistance</a></div>
    </div>
    <div className="weli-footer-notices">
     <section id="frais"><h4>Frais et conditions</h4><p>Les éventuels frais, commissions, modalités de participation et conditions propres à chaque opération devront être présentés clairement avant toute décision. Aucun frais non annoncé ne doit être supposé.</p></section>
