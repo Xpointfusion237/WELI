@@ -82,7 +82,7 @@ function translateWeliDocument(language){
 }
 
 function App(){
- const [language,setLanguage]=useState(()=>localStorage.getItem("weli_language")==="en"?"en":"fr"),[darkMode,setDarkMode]=useState(()=>localStorage.getItem("weli_theme")==="dark");
+ const [language,setLanguage]=useState(()=>["fr","en","es","ar","zh"].includes(localStorage.getItem("weli_language"))?localStorage.getItem("weli_language"):"fr"),[darkMode,setDarkMode]=useState(()=>localStorage.getItem("weli_theme")==="dark");
  const [menu,setMenu]=useState(false),[accountTab,setAccountTab]=useState("overview"),[activeView,setActiveView]=useState("home"),[query,setQuery]=useState(""),[sector,setSector]=useState("Tous"),[showBackToTop,setShowBackToTop]=useState(false),[authMode,setAuthMode]=useState("login"),[authOpen,setAuthOpen]=useState(false),[member,setMember]=useState(null);
  const [wallet,setWallet]=useState(null),[walletLoading,setWalletLoading]=useState(false),[walletError,setWalletError]=useState("");
  const [memberProfile,setMemberProfile]=useState(null),[memberAvatar,setMemberAvatar]=useState(""),[avatarBusy,setAvatarBusy]=useState(false),[avatarError,setAvatarError]=useState("");
