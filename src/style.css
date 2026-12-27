@@ -751,3 +751,32 @@ html[dir="rtl"] .weli-site-footer .weli-footer-column{align-items:flex-start}
 html[dir="rtl"] .weli-site-footer .weli-footer-brand .logo{object-position:right center}
 @media(max-width:900px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.weli-site-footer .weli-footer-brand{grid-column:1/-1}}
 @media(max-width:600px){footer.weli-site-footer{margin-top:45px;padding:38px 20px 20px}.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}.weli-site-footer .weli-footer-brand{grid-column:1/-1}.weli-site-footer .weli-footer-notices{grid-template-columns:1fr;gap:18px}.weli-site-footer .weli-footer-bottom{align-items:flex-start;flex-direction:column}}
+
+
+/* WELI member experience: activity journal and learning academy */
+.weli-member-timeline{display:flex;flex-direction:column;gap:0;margin-top:12px}
+.weli-member-timeline article{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:14px;align-items:start;padding:15px 0;border-bottom:1px solid #e5ebee}
+.weli-member-timeline article:last-child{border-bottom:0}
+.weli-member-timeline article>div{min-width:0}
+.weli-member-timeline article b{display:block;color:#17344a;font-size:13px}
+.weli-member-timeline article p{margin:4px 0;color:#627381;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.weli-member-timeline article small{color:#8996a0;font-size:11px}
+.weli-member-timeline article strong{color:#17344a;font-size:12px;text-align:right}
+.weli-timeline-dot{width:9px;height:9px;margin-top:4px;border-radius:50%;background:#35b84a;box-shadow:0 0 0 4px #e8f6eb}
+.weli-academy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.weli-academy-grid article{padding:22px;border:1px solid #e4eaed;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(16,43,80,.04)}
+.weli-academy-grid article>span{font-size:10px;letter-spacing:.12em;font-weight:800;color:#299b58}
+.weli-academy-grid h3{margin:10px 0 8px;color:#17344a;font-size:17px}
+.weli-academy-grid p{color:#647582;font-size:13px;line-height:1.65}
+.weli-academy-grid details{margin-top:14px;padding-top:12px;border-top:1px solid #e9eef0}
+.weli-academy-grid summary{cursor:pointer;color:#17344a;font-size:12px;font-weight:800}
+.weli-academy-grid details p{margin-bottom:0}
+html[data-theme="dark"] .weli-member-timeline article{border-color:#354653}
+html[data-theme="dark"] .weli-member-timeline article b,html[data-theme="dark"] .weli-member-timeline article strong{color:#edf3f6}
+html[data-theme="dark"] .weli-member-timeline article p,html[data-theme="dark"] .weli-member-timeline article small{color:#afbdc7}
+html[data-theme="dark"] .weli-timeline-dot{background:#53c879;box-shadow:0 0 0 4px #254333}
+html[data-theme="dark"] .weli-academy-grid article{background:#1c2a36;border-color:#354653;box-shadow:none}
+html[data-theme="dark"] .weli-academy-grid h3,html[data-theme="dark"] .weli-academy-grid summary{color:#edf3f6}
+html[data-theme="dark"] .weli-academy-grid p{color:#afbdc7}
+html[data-theme="dark"] .weli-academy-grid details{border-color:#354653}
+@media(max-width:680px){.weli-academy-grid{grid-template-columns:1fr}.weli-member-timeline article{grid-template-columns:12px minmax(0,1fr)}.weli-member-timeline article>strong{grid-column:2;text-align:left}}
