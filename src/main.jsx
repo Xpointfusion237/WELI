@@ -332,7 +332,6 @@ function App(){
     <div className="weli-footer-brand"><Logo/><p>Investir ensemble. Grandir ensemble.</p><span>Une plateforme pour découvrir des projets et accompagner des activités économiques.</span></div>
     <div className="weli-footer-column"><h3>Votre espace</h3><button type="button" onClick={()=>{setAuthMode("login");setAuthOpen(true)}}>Se connecter</button><button type="button" onClick={()=>{setAuthMode("register");setAuthOpen(true)}}>Créer un compte</button><a href="#opportunites">Découvrir les projets</a><a href="#porteurs">Proposer un projet</a></div>
     <div className="weli-footer-column"><h3>Découvrir WELI</h3><a href="#apropos">À propos de WELI</a><a href="#fonctionnement">Comment ça fonctionne</a><a href="#opportunites">Investir avec WELI</a><a href="#contact">Nous contacter</a></div>
-   </div>
     <div className="weli-footer-column weli-footer-info"><h3>Informations</h3>
      <details><summary>Frais et conditions</summary><p>Les éventuels frais, commissions, modalités de participation et conditions propres à chaque opération devront être présentés clairement avant toute décision. Aucun frais non annoncé ne doit être supposé.</p></details>
      <details><summary>Risques liés à l’investissement</summary><p>La participation à un projet comporte des risques, notamment la perte partielle ou totale des sommes engagées, des retards, une absence de liquidité et l’incertitude des résultats. Aucun rendement ni remboursement ne peut être garanti. Prenez connaissance des informations et documents propres à chaque projet avant toute décision.</p></details>
@@ -340,6 +339,7 @@ function App(){
      <details><summary>Protection des données</summary><p>Les données personnelles sont utilisées pour gérer le compte, sécuriser les opérations et fournir les services demandés, conformément à la politique de confidentialité applicable. Les demandes relatives aux données peuvent être adressées à l’assistance WELI.</p></details>
      <details><summary>Réclamations et assistance</summary><p>Pour toute question ou réclamation, utilisez la rubrique Assistance depuis votre espace membre. Les demandes sont suivies par l’équipe WELI.</p></details>
     </div>
+   </div>
    <div className="weli-footer-bottom"><span>© {new Date().getFullYear()} WELI. Tous droits réservés.</span><span>Plateforme indépendante · Informations générales, non assimilables à une garantie de résultat.</span><a href="#contact">Retour en haut ↑</a></div>
   </footer>}
  </div>
