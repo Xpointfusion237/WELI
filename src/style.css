@@ -1089,3 +1089,19 @@ html[data-theme="dark"] .weli-admin-table tbody tr:hover{background:#223544}
 .weli-reviews-disclaimer{margin:18px 0 0;color:#8a968e;font-size:10px;line-height:1.5;text-align:center}
 @media(max-width:1050px){.weli-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.weli-reviews{padding:48px 17px}.weli-reviews-heading{align-items:flex-start;flex-direction:column;gap:17px}.weli-reviews-score{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;min-width:0;padding:10px 14px;text-align:left}.weli-reviews-score>strong{grid-row:span 2;font-size:26px}.weli-reviews-score .weli-review-stars{font-size:14px}.weli-reviews-score small{margin:0}.weli-review-grid{grid-template-columns:1fr;gap:10px}.weli-review-card{padding:17px}.weli-review-card>p{min-height:0}}
+
+
+/* WELI member reviews */
+.weli-review-form .weli-review-rating-picker{display:flex;gap:8px;align-items:center;margin:4px 0 12px}
+.weli-review-rating-picker button{border:0;background:transparent;color:#cbd2dc;font-size:34px;line-height:1;padding:3px;cursor:pointer}
+.weli-review-rating-picker button.selected{color:#f2ad27}
+.weli-review-member-state,.weli-reviews-empty{background:#fff;border:1px solid #e5eaf0;border-radius:16px;padding:24px;color:#25354a}
+.weli-review-member-state p{line-height:1.7}
+.weli-review-pending{color:#8a5a00;background:#fff7e5;border-radius:9px;padding:10px 12px}
+.weli-reviews-empty{grid-column:1/-1;text-align:center;padding:34px 24px}
+.weli-reviews-empty p{max-width:620px;margin:10px auto 18px;color:#657286;line-height:1.65}
+.weli-reviews-empty button{border:0;border-radius:9px;background:#102b50;color:#fff;padding:12px 18px;font-weight:700;cursor:pointer}
+.weli-admin-review-content{min-width:0;flex:1}
+.weli-admin-review-content p{max-width:720px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.weli-review-card p{overflow-wrap:anywhere}
+@media(max-width:640px){.weli-review-member-state,.weli-reviews-empty{padding:18px}.weli-review-rating-picker button{font-size:30px}}
