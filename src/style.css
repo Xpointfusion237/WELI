@@ -780,3 +780,23 @@ html[data-theme="dark"] .weli-academy-grid h3,html[data-theme="dark"] .weli-acad
 html[data-theme="dark"] .weli-academy-grid p{color:#afbdc7}
 html[data-theme="dark"] .weli-academy-grid details{border-color:#354653}
 @media(max-width:680px){.weli-academy-grid{grid-template-columns:1fr}.weli-member-timeline article{grid-template-columns:12px minmax(0,1fr)}.weli-member-timeline article>strong{grid-column:2;text-align:left}}
+
+
+.weli-project-tracking{align-items:flex-start!important}
+.weli-project-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+.weli-project-steps span{display:flex;flex-direction:column;gap:6px;color:#84929d;font-size:10px;line-height:1.3}
+.weli-project-steps i{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#edf1f3;color:#647582;font-style:normal;font-weight:800}
+.weli-project-steps span.is-complete{color:#25874a;font-weight:700}
+.weli-project-steps span.is-complete i{background:#e3f5e8;color:#25874a}
+.weli-project-explain{display:block;margin-top:5px;color:#788792;font-size:11px}
+.weli-passport-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.weli-passport-summary span{padding:12px;border:1px solid #e4eaed;border-radius:10px;background:#fff;color:#667783;font-size:11px}
+.weli-passport-summary b{display:block;margin-bottom:3px;color:#17344a;font-size:20px}
+html[data-theme="dark"] .weli-project-steps i{background:#2a3945;color:#d5e0e7}
+html[data-theme="dark"] .weli-project-steps span{color:#afbdc7}
+html[data-theme="dark"] .weli-project-steps span.is-complete{color:#85d49e}
+html[data-theme="dark"] .weli-project-steps span.is-complete i{background:#254333;color:#85d49e}
+html[data-theme="dark"] .weli-project-explain{color:#afbdc7}
+html[data-theme="dark"] .weli-passport-summary span{background:#1c2a36;border-color:#354653;color:#afbdc7}
+html[data-theme="dark"] .weli-passport-summary b{color:#edf3f6}
+@media(max-width:620px){.weli-project-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.weli-passport-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
