@@ -840,3 +840,96 @@ footer.weli-site-footer .weli-footer-info details p{font-size:10px;line-height:1
 footer.weli-site-footer .weli-footer-bottom{max-width:1480px;width:100%;margin:0 auto;padding-top:11px;gap:10px;font-size:9px}
 @media(max-width:900px){footer.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}footer.weli-site-footer .weli-footer-brand{grid-column:1/-1}}
 @media(max-width:600px){footer.weli-site-footer{padding:22px 16px 12px!important;margin-top:30px!important}footer.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 14px!important}footer.weli-site-footer .weli-footer-brand{grid-column:1/-1}footer.weli-site-footer .weli-footer-bottom{align-items:flex-start;flex-direction:column;gap:7px}}
+
+
+/* WELI admin refresh — clear fintech operations workspace */
+.weli-admin-dashboard{
+  --admin-ink:#102b50;--admin-muted:#68798b;--admin-line:#e5ebf1;
+  width:min(1500px,calc(100% - 48px));max-width:1500px;margin:28px auto 48px;
+  padding:30px;background:#f7f9fc;border:1px solid #e6ebf2;border-radius:22px;
+  color:var(--admin-ink);box-shadow:0 18px 55px rgba(16,43,80,.07)
+}
+.weli-admin-heading{padding:4px 2px 22px;border-bottom:1px solid var(--admin-line)}
+.weli-admin-heading .weli-wallet-label{display:inline-flex;align-items:center;gap:8px;color:#26844b;font-size:10px;font-weight:900;letter-spacing:.15em}
+.weli-admin-heading .weli-wallet-label:before{content:"";width:7px;height:7px;border-radius:50%;background:#35b84a;box-shadow:0 0 0 4px #e5f5e9}
+.weli-admin-heading h2{margin:8px 0 5px;color:#102b50;font-size:30px;letter-spacing:-.04em}
+.weli-admin-heading p{font-size:13px;color:#718096}
+.weli-admin-heading>button{border:1px solid #d8e1eb;background:#fff;color:#173b63;border-radius:10px;padding:11px 16px;font-size:12px;box-shadow:0 2px 5px #102b5008}
+.weli-admin-heading>button:hover{background:#edf4fb;border-color:#b9cadd}
+.weli-admin-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0 24px}
+.weli-admin-stats>div{position:relative;min-height:112px;padding:19px 20px;background:#fff;border:1px solid #e7edf3;border-radius:15px;gap:12px;box-shadow:0 5px 18px rgba(16,43,80,.035)}
+.weli-admin-stats>div:after{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 4px 4px 0;background:#35b84a}
+.weli-admin-stats small{font-size:11px;font-weight:650;color:#728197}
+.weli-admin-stats b{font-size:29px;letter-spacing:-.04em;color:#102b50}
+.weli-admin-tabs{display:flex;flex-wrap:nowrap;gap:5px;padding:7px;margin:0 0 20px;background:#edf2f7;border:1px solid #e3eaf1;border-radius:13px;overflow-x:auto;scrollbar-width:thin}
+.weli-admin-tabs button{flex:0 0 auto;padding:11px 15px;border-radius:9px;background:transparent;color:#52677f;font-size:11px;white-space:nowrap;transition:background .15s,color .15s}
+.weli-admin-tabs button:hover{background:#fff;color:#102b50}
+.weli-admin-tabs button.active{background:#102b50;color:#fff;box-shadow:0 3px 9px #102b5025}
+.weli-admin-table-wrap{overflow:auto;background:#fff;border:1px solid #e5ebf1;border-radius:14px}
+.weli-admin-table{min-width:820px;border-collapse:separate;border-spacing:0}
+.weli-admin-table th{position:sticky;top:0;padding:15px 16px;background:#f4f7fa;color:#65768a;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #e5ebf1}
+.weli-admin-table td{padding:16px;border-bottom:1px solid #edf1f5;color:#30465e;font-size:12px}
+.weli-admin-table tbody tr:last-child td{border-bottom:0}
+.weli-admin-table tbody tr:hover{background:#f8fbff}
+.weli-admin-table td:first-child b{color:#102b50;font-size:12px}
+.weli-admin-table td small{font-size:10px;color:#8290a0}
+.admin-state-on,.admin-state-off{padding:6px 10px;font-size:10px}
+.admin-state-on{background:#e7f6ec;color:#187345}
+.admin-state-off{background:#fff3df;color:#96620b}
+.weli-admin-deposits{display:grid;gap:10px}
+.weli-admin-deposits>article,.weli-admin-project-list>article{padding:17px 18px;background:#fff;border:1px solid #e6edf3;border-radius:13px;box-shadow:0 3px 12px rgba(16,43,80,.025)}
+.weli-admin-deposits article>div:first-child,.weli-admin-project-list article>div{gap:7px}
+.weli-admin-deposits article b,.weli-admin-project-list article b{color:#102b50;font-size:13px}
+.weli-admin-deposits small,.weli-admin-project-list small{font-size:11px;color:#748397}
+.weli-admin-deposits article p{color:#42566d;font-size:12px;line-height:1.6}
+.team-actions{display:flex;flex-wrap:wrap;gap:8px}
+.team-actions button,.weli-admin-support-reply button{border:0;border-radius:9px;padding:10px 13px;background:#102b50;color:#fff;font-size:11px;font-weight:750;cursor:pointer}
+.team-actions button:hover,.weli-admin-support-reply button:hover{filter:brightness(1.12)}
+.team-actions button.reject{background:#fff1f0;color:#b42318;border:1px solid #f4d4d1}
+.weli-admin-projects{gap:18px;align-items:start}
+.weli-admin-projects form,.weli-admin-notice-form,.weli-admin-project-list{padding:21px;background:#fff;border:1px solid #e5ebf1;border-radius:14px}
+.weli-admin-projects h3,.weli-admin-notice-form h3,.weli-admin-project-list h3{color:#102b50;font-size:16px;margin:0 0 6px}
+.weli-admin-projects label,.weli-admin-notice-form label{font-size:11px;color:#52677f}
+.weli-admin-projects input,.weli-admin-projects select,.weli-admin-projects textarea,.weli-admin-notice-form input,.weli-admin-notice-form select,.weli-admin-notice-form textarea,.weli-admin-project-list select{border-color:#dbe4ed;border-radius:9px;padding:11px 12px;color:#183650;font-size:12px}
+.weli-admin-projects form>button,.weli-admin-notice-form>button{border-radius:9px;background:#102b50;padding:12px 17px;font-size:12px}
+.weli-admin-project-list{display:grid;gap:10px}
+.weli-admin-project-list>article{box-shadow:none}
+.weli-admin-support-reply{min-width:min(360px,100%)}
+.weli-admin-support-reply textarea{border-color:#dbe4ed;border-radius:9px;padding:11px;font-size:12px}
+.weli-admin-notice-form{max-width:760px}
+.weli-admin-dashboard .weli-deposit-error{padding:12px 14px;border:1px solid #f2d2ce;border-radius:10px;background:#fff3f1;color:#a52a20;font-size:12px}
+.weli-admin-dashboard .weli-deposit-success{padding:11px 13px;border:1px solid #cfe8d6;border-radius:10px;background:#effaf1;color:#17683c;font-size:12px}
+html[data-theme="dark"] .weli-admin-dashboard{background:#111e2a;border-color:#304253;color:#e6edf3;box-shadow:none}
+html[data-theme="dark"] .weli-admin-heading{border-color:#304253}
+html[data-theme="dark"] .weli-admin-heading h2,html[data-theme="dark"] .weli-admin-projects h3,html[data-theme="dark"] .weli-admin-notice-form h3,html[data-theme="dark"] .weli-admin-project-list h3{color:#edf3f6}
+html[data-theme="dark"] .weli-admin-heading p,html[data-theme="dark"] .weli-admin-stats small{color:#aebdca}
+html[data-theme="dark"] .weli-admin-heading>button,html[data-theme="dark"] .weli-admin-stats>div,html[data-theme="dark"] .weli-admin-table-wrap,html[data-theme="dark"] .weli-admin-deposits>article,html[data-theme="dark"] .weli-admin-projects form,html[data-theme="dark"] .weli-admin-project-list,html[data-theme="dark"] .weli-admin-notice-form{background:#1b2b39;border-color:#354858;color:#e6edf3}
+html[data-theme="dark"] .weli-admin-stats b,html[data-theme="dark"] .weli-admin-table td:first-child b,html[data-theme="dark"] .weli-admin-deposits article b,html[data-theme="dark"] .weli-admin-project-list article b{color:#edf3f6}
+html[data-theme="dark"] .weli-admin-tabs{background:#172634;border-color:#354858}
+html[data-theme="dark"] .weli-admin-tabs button{color:#c0ccd6}
+html[data-theme="dark"] .weli-admin-tabs button.active{background:#dce9f5;color:#102b50}
+html[data-theme="dark"] .weli-admin-table th{background:#223544;color:#c3d0da;border-color:#354858}
+html[data-theme="dark"] .weli-admin-table td{color:#d4dee6;border-color:#354858}
+html[data-theme="dark"] .weli-admin-table tbody tr:hover{background:#223544}
+html[data-theme="dark"] .weli-admin-projects input,html[data-theme="dark"] .weli-admin-projects select,html[data-theme="dark"] .weli-admin-projects textarea,html[data-theme="dark"] .weli-admin-notice-form input,html[data-theme="dark"] .weli-admin-notice-form select,html[data-theme="dark"] .weli-admin-notice-form textarea,html[data-theme="dark"] .weli-admin-project-list select,html[data-theme="dark"] .weli-admin-support-reply textarea{background:#111e2a;border-color:#405466;color:#edf3f6}
+@media(max-width:900px){
+ .weli-admin-dashboard{width:calc(100% - 28px);padding:20px;margin:16px auto 32px}
+ .weli-admin-stats{gap:10px}
+ .weli-admin-projects{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .weli-admin-dashboard{width:calc(100% - 20px);padding:14px;margin:10px auto 24px;border-radius:15px}
+ .weli-admin-heading h2{font-size:24px}
+ .weli-admin-heading p{max-width:34ch;line-height:1.55}
+ .weli-admin-heading>button{width:100%}
+ .weli-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0}
+ .weli-admin-stats>div{min-height:88px;padding:13px}
+ .weli-admin-stats b{font-size:24px}
+ .weli-admin-tabs{margin:0 -1px 14px;padding:5px}
+ .weli-admin-tabs button{padding:10px 12px}
+ .weli-admin-deposits>article,.weli-admin-project-list>article{align-items:stretch;gap:12px}
+ .team-actions{width:100%}
+ .team-actions button{flex:1 1 auto}
+ .weli-admin-projects form,.weli-admin-project-list,.weli-admin-notice-form{padding:15px}
+ .weli-admin-support-reply{min-width:0;width:100%}
+}
