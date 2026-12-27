@@ -800,3 +800,12 @@ html[data-theme="dark"] .weli-project-explain{color:#afbdc7}
 html[data-theme="dark"] .weli-passport-summary span{background:#1c2a36;border-color:#354653;color:#afbdc7}
 html[data-theme="dark"] .weli-passport-summary b{color:#edf3f6}
 @media(max-width:620px){.weli-project-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.weli-passport-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Footer cleanup: legal notices appear once, in the detailed information area */
+.weli-site-footer .weli-footer-main{grid-template-columns:minmax(220px,1.15fr) repeat(2,minmax(0,1fr))!important;gap:36px}
+.weli-site-footer .weli-footer-notices{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:42px;row-gap:26px}
+.weli-site-footer .weli-footer-notices section{min-width:0;max-width:100%}
+.weli-site-footer .weli-footer-notices h4{margin-bottom:8px}
+.weli-site-footer .weli-footer-notices p{overflow-wrap:anywhere}
+@media(max-width:900px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}.weli-site-footer .weli-footer-brand{grid-column:1/-1}}
+@media(max-width:600px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 18px}.weli-site-footer .weli-footer-notices{grid-template-columns:1fr!important;gap:18px}}
