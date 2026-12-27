@@ -13,7 +13,7 @@
 .hero-primary span,.hero-secondary{font-size:12px}
 .hero-secondary{color:#fff;font-weight:700}
 .hero-trust{display:flex;gap:17px;flex-wrap:wrap;margin-top:23px;color:#d1e8e3;font-size:10px}
-.hero-trust span: first-letter{color:#9ee3c7}
+.hero-trust span::first-letter{color:#9ee3c7}
 .hero-visual{width:42%;max-width:480px;height:300px;position:relative;display:flex;align-items:center;justify-content:center}
 .hero-visual-card{width:270px;height:235px;border:1px solid #ffffff45;border-radius:20px;background:linear-gradient(145deg,#ffffff20,#ffffff08);backdrop-filter:blur(7px);box-shadow:0 25px 65px #001d1b55;display:flex;align-items:center;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .visual-kicker{font-size:8px;letter-spacing:2px;color:#c5e8df;font-weight:800}
