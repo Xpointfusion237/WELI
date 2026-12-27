@@ -824,3 +824,19 @@ html[dir="rtl"] .weli-site-footer .weli-footer-info summary{padding-right:0;padd
 html[dir="rtl"] .weli-site-footer .weli-footer-info summary:after{right:auto;left:0}
 @media(max-width:900px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}.weli-site-footer .weli-footer-brand{grid-column:1/-1}}
 @media(max-width:600px){.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 18px}}
+
+/* Compact, balanced WELI footer layout */
+footer.weli-site-footer{margin:42px 0 0!important;padding:28px clamp(16px,2.2vw,34px) 14px!important;min-height:0!important}
+footer.weli-site-footer .weli-footer-main{width:100%;max-width:1480px;margin:0 auto 18px!important;grid-template-columns:minmax(190px,1.15fr) minmax(145px,.85fr) minmax(165px,.95fr) minmax(230px,1.25fr)!important;gap:clamp(18px,2vw,30px)!important;align-items:start}
+footer.weli-site-footer .weli-footer-brand .logo{width:125px;max-height:52px}
+footer.weli-site-footer .weli-footer-brand p{margin:9px 0 5px;font-size:14px}
+footer.weli-site-footer .weli-footer-brand>span{font-size:11px;line-height:1.5}
+footer.weli-site-footer .weli-footer-column{gap:8px}
+footer.weli-site-footer .weli-footer-column h3{margin:0 0 4px;font-size:13px}
+footer.weli-site-footer .weli-footer-column a,footer.weli-site-footer .weli-footer-column button{font-size:11px;line-height:1.4}
+footer.weli-site-footer .weli-footer-info details{margin:0 0 6px;padding:0 0 6px}
+footer.weli-site-footer .weli-footer-info summary{font-size:11px;line-height:1.4}
+footer.weli-site-footer .weli-footer-info details p{font-size:10px;line-height:1.55;margin:6px 0 1px}
+footer.weli-site-footer .weli-footer-bottom{max-width:1480px;width:100%;margin:0 auto;padding-top:11px;gap:10px;font-size:9px}
+@media(max-width:900px){footer.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}footer.weli-site-footer .weli-footer-brand{grid-column:1/-1}}
+@media(max-width:600px){footer.weli-site-footer{padding:22px 16px 12px!important;margin-top:30px!important}footer.weli-site-footer .weli-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 14px!important}footer.weli-site-footer .weli-footer-brand{grid-column:1/-1}footer.weli-site-footer .weli-footer-bottom{align-items:flex-start;flex-direction:column;gap:7px}}
