@@ -1105,3 +1105,30 @@ html[data-theme="dark"] .weli-admin-table tbody tr:hover{background:#223544}
 .weli-admin-review-content p{max-width:720px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .weli-review-card p{overflow-wrap:anywhere}
 @media(max-width:640px){.weli-review-member-state,.weli-reviews-empty{padding:18px}.weli-review-rating-picker button{font-size:30px}}
+
+
+/* Témoignages WELI — présentation éditoriale */
+.weli-reviews{padding-top:82px;padding-bottom:78px;background:#f5f7f5;color:#182f27}
+.weli-reviews-heading{align-items:center;margin-bottom:34px}
+.weli-reviews-heading h2{font-size:clamp(29px,3.4vw,42px);letter-spacing:-1.4px}
+.weli-reviews-heading p{font-size:14px}
+.weli-review-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.weli-review-card{position:relative;display:flex;flex-direction:column;min-height:290px;padding:25px 24px 21px;border:1px solid #e7ece8;border-radius:17px;box-shadow:0 8px 28px rgba(18,48,35,.045)}
+.weli-review-quote-mark{height:36px;color:#35b84a;font-family:Georgia,serif;font-size:57px;line-height:1}
+.weli-review-card>.weli-review-stars{margin:13px 0 12px;font-size:16px}
+.weli-review-card>p{flex:1;min-height:0;margin:0 0 24px;color:#42564b;font-size:14px;line-height:1.8}
+.weli-review-author{display:flex;align-items:center;gap:10px;padding-top:15px;border-top:1px solid #edf1ed}
+.weli-review-author>div{display:grid;gap:4px;min-width:0;flex:1}
+.weli-review-author>div strong{color:#1e3a2c;font-size:12px}
+.weli-review-author>div small{color:#87948b;font-size:10px}
+.weli-review-author .weli-review-verified{white-space:nowrap}
+.weli-reviews-disclaimer{margin:22px 0 32px}
+.weli-appointment{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 34px;border-radius:18px;background:#102b50;color:#fff}
+.weli-appointment>div>span{color:#a9d8b6;font-size:10px;font-weight:850;letter-spacing:.13em}
+.weli-appointment h3{margin:8px 0;color:#fff;font-size:clamp(21px,2.4vw,29px);letter-spacing:-.7px}
+.weli-appointment p{margin:0;color:#d3deea;font-size:13px;line-height:1.6}
+.weli-appointment>a{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex:0 0 auto;padding:14px 19px;border-radius:9px;background:#35b84a;color:#fff;text-decoration:none;font-size:13px;font-weight:800;transition:background .2s,transform .2s}
+.weli-appointment>a:hover{background:#2da140;transform:translateY(-2px)}
+.weli-appointment>a span{font-size:18px}
+@media(max-width:900px){.weli-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.weli-reviews{padding:52px 17px}.weli-review-grid{grid-template-columns:1fr}.weli-review-card{min-height:0;padding:21px}.weli-appointment{align-items:flex-start;flex-direction:column;padding:24px 20px}.weli-appointment>a{width:100%}}
