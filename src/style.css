@@ -1074,8 +1074,8 @@ html[data-theme="dark"] .weli-admin-table tbody tr:hover{background:#223544}
 .weli-reviews-score>strong span{font-size:15px;color:#819087}
 .weli-review-stars{color:#f0a928;font-size:17px;letter-spacing:2px;line-height:1.5;white-space:nowrap}
 .weli-reviews-score small{display:block;margin-top:4px;color:#87948c;font-size:9px}
-.weli-review-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.weli-review-card{min-width:0;padding:19px 17px;border:1px solid #e5ece7;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(16,43,80,.035);transition:transform .2s ease,box-shadow .2s ease}
+.weli-review-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:14px}
+.weli-review-card{min-width:0;align-self:start;padding:19px 17px;border:1px solid #e5ece7;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(16,43,80,.035);transition:transform .2s ease,box-shadow .2s ease}
 .weli-review-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,43,80,.08)}
 .weli-review-card-top{display:flex;align-items:center;gap:9px;min-width:0}
 .weli-review-avatar{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:50%;background:#eaf3ed;color:#17644b;font-size:14px;font-weight:850}
@@ -1084,7 +1084,7 @@ html[data-theme="dark"] .weli-admin-table tbody tr:hover{background:#223544}
 .weli-review-card-top>div small{color:#8a968e;font-size:9px}
 .weli-review-verified{padding:4px 6px;border-radius:20px;background:#f1f5f2;color:#718178;font-size:8px;font-weight:750}
 .weli-review-card>.weli-review-stars{margin:13px 0 8px;font-size:15px}
-.weli-review-card>p{min-height:83px;margin:0;color:#52645a;font-size:11px;line-height:1.7}
+.weli-review-card>p{min-height:0;margin:0;color:#52645a;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
 .weli-review-date{display:block;margin-top:13px;padding-top:10px;border-top:1px solid #edf1ee;color:#98a39c;font-size:9px}
 .weli-reviews-disclaimer{margin:18px 0 0;color:#8a968e;font-size:10px;line-height:1.5;text-align:center}
 @media(max-width:1050px){.weli-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1117,7 +1117,7 @@ html[data-theme="dark"] .weli-admin-table tbody tr:hover{background:#223544}
 .weli-review-quote-mark{height:36px;color:#35b84a;font-family:Georgia,serif;font-size:57px;line-height:1}
 .weli-review-card>.weli-review-stars{margin:13px 0 12px;font-size:16px}
 .weli-review-card>p{flex:1;min-height:0;margin:0 0 24px;color:#42564b;font-size:14px;line-height:1.8}
-.weli-review-author{display:flex;align-items:center;gap:10px;padding-top:15px;border-top:1px solid #edf1ed}
+.weli-review-author{display:flex;align-items:center;gap:10px;padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid #edf1ed}
 .weli-review-author>div{display:grid;gap:4px;min-width:0;flex:1}
 .weli-review-author>div strong{color:#1e3a2c;font-size:12px}
 .weli-review-author>div small{color:#87948b;font-size:10px}
