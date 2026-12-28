@@ -1191,3 +1191,5 @@ html[data-theme="dark"] .weli-admin-video-form input:not([type="checkbox"]),html
 .weli-video-card-empty .weli-video-card-copy b{color:#66786c}
 html[data-theme="dark"] .weli-video-card-empty{background:#1b2b39}
 @media(max-width:640px){.weli-video-empty-player{min-height:190px;gap:9px;padding:18px}.weli-video-empty-player>span{width:46px;height:46px}.weli-video-empty-player b{font-size:13px}.weli-video-empty-player small{font-size:10px}}
+
+.weli-admin-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
