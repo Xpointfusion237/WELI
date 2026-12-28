@@ -1132,3 +1132,49 @@ html[data-theme="dark"] .weli-admin-table tbody tr:hover{background:#223544}
 .weli-appointment>a span{font-size:18px}
 @media(max-width:900px){.weli-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.weli-reviews{padding:52px 17px}.weli-review-grid{grid-template-columns:1fr}.weli-review-card{min-height:0;padding:21px}.weli-appointment{align-items:flex-start;flex-direction:column;padding:24px 20px}.weli-appointment>a{width:100%}}
+
+
+/* Galerie vidéo WELI — lecteur principal et affiches interactives */
+.weli-video-gallery{padding:76px max(5%,calc((100% - 1240px)/2));background:#fff;color:#182f27}
+.weli-video-gallery-heading{margin:0 0 25px}
+.weli-video-gallery-heading h2{margin:8px 0;color:#102b50;font-size:clamp(28px,3.2vw,40px);letter-spacing:-1.2px}
+.weli-video-gallery-heading p{margin:0;color:#718075;font-size:13px;line-height:1.6}
+.weli-video-gallery-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(250px,.85fr);gap:20px;align-items:stretch}
+.weli-video-player{min-width:0;overflow:hidden;border-radius:17px;background:#101b29;box-shadow:0 14px 35px rgba(16,43,80,.12)}
+.weli-video-player>video,.weli-video-player>iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#101b29;object-fit:contain}
+.weli-video-player-caption{padding:16px 19px 18px;background:#fff}
+.weli-video-player-caption h3{margin:0;color:#102b50;font-size:17px}
+.weli-video-player-caption p{margin:6px 0 0;color:#718075;font-size:12px;line-height:1.55}
+.weli-video-link-fallback{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#101b29}
+.weli-video-link-fallback img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.65}
+.weli-video-link-fallback a{position:relative;padding:12px 18px;border-radius:9px;background:#35b84a;color:#fff;text-decoration:none;font-weight:800}
+.weli-video-cards{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:11px}
+.weli-video-card{display:flex;align-items:center;gap:12px;min-width:0;padding:9px;border:1px solid #e7ece8;border-radius:13px;background:#fff;color:#203a2d;text-align:left;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+.weli-video-card:hover{transform:translateY(-2px);border-color:#9bc9a5;box-shadow:0 8px 22px rgba(16,43,80,.07)}
+.weli-video-card.active{border-color:#35b84a;box-shadow:0 0 0 2px rgba(53,184,74,.13)}
+.weli-video-card-poster{position:relative;display:block;flex:0 0 112px;overflow:hidden;aspect-ratio:16/10;border-radius:8px;background:#e8eee9}
+.weli-video-card-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.weli-video-card-poster i{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#35b84a;color:#fff;font-size:12px;font-style:normal;transform:translate(-50%,-50%);box-shadow:0 3px 10px #0003}
+.weli-video-card-copy{display:grid;gap:6px;min-width:0}
+.weli-video-card-copy b{color:#203a2d;font-size:12px;line-height:1.4}
+.weli-video-card-copy small{color:#89968d;font-size:10px}
+.weli-admin-video-form{display:grid;gap:13px;max-width:850px;padding:20px;margin:0 0 22px}
+.weli-admin-video-form label{display:grid;gap:6px;color:#596579;font-size:10px;font-weight:750}
+.weli-admin-video-form input:not([type="checkbox"]),.weli-admin-video-form textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #e5e8ef;border-radius:8px;background:#fff;color:#30394b;font:inherit;font-size:11px}
+.weli-admin-video-form input[type="file"]{padding:8px;background:#fafbfc}
+.weli-admin-video-form label small{color:#8d96a6;font-size:9px;font-weight:500}
+.weli-admin-video-inline{display:flex;align-items:center;gap:25px}
+.weli-admin-video-inline>label:first-child{width:150px}
+.weli-admin-video-publish{display:flex!important;align-items:center;gap:8px!important}
+.weli-admin-video-publish input{width:16px;height:16px;accent-color:#5946d5}
+.weli-admin-video-row{display:flex;align-items:center;gap:14px}
+.weli-admin-video-row>img{width:105px;height:66px;flex:0 0 105px;object-fit:cover;border-radius:8px;background:#eef1f4}
+.weli-admin-video-row .team-actions{display:flex;flex-wrap:wrap;gap:6px}
+.weli-admin-video-row .team-actions button{padding:8px 10px;font-size:9px}
+html[data-theme="dark"] .weli-video-gallery{background:#111e2a}
+html[data-theme="dark"] .weli-video-gallery-heading h2,html[data-theme="dark"] .weli-video-player-caption h3{color:#eef2f7}
+html[data-theme="dark"] .weli-video-player-caption,html[data-theme="dark"] .weli-video-card{background:#1b2b39;border-color:#354858}
+html[data-theme="dark"] .weli-video-card-copy b{color:#eef2f7}
+html[data-theme="dark"] .weli-admin-video-form input:not([type="checkbox"]),html[data-theme="dark"] .weli-admin-video-form textarea{background:#223544;border-color:#405466;color:#eef2f7}
+@media(max-width:850px){.weli-video-gallery-layout{grid-template-columns:1fr}.weli-video-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}.weli-video-card{display:grid;align-content:start;gap:8px}.weli-video-card-poster{width:100%;flex-basis:auto;aspect-ratio:16/10}.weli-video-card-copy b{font-size:10px}}
+@media(max-width:640px){.weli-video-gallery{padding:48px 17px}.weli-video-gallery-layout{gap:12px}.weli-video-player{border-radius:12px}.weli-video-player-caption{padding:13px}.weli-video-player-caption h3{font-size:15px}.weli-video-cards{gap:7px}.weli-video-card{padding:5px;border-radius:9px}.weli-video-card-poster{border-radius:6px}.weli-video-card-poster i{width:25px;height:25px;font-size:10px}.weli-video-card-copy b{font-size:9px;line-height:1.3}.weli-video-card-copy small{font-size:8px}.weli-admin-video-row{align-items:flex-start;flex-wrap:wrap}.weli-admin-video-row .weli-admin-review-content{flex:1 1 calc(100% - 120px)}.weli-admin-video-row .team-actions{flex-basis:100%}.weli-admin-video-inline{align-items:flex-start;flex-direction:column;gap:10px}}
