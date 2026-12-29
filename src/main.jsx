@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 
 const STORAGE_KEY = "weli-pro-data-v1"; // Conservé pour retrouver les données déjà enregistrées.
+const ONBOARDING_VERSION = "2";
 const TODAY = new Date().toISOString().slice(0, 10);
 const money = value => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Number(value || 0)) + " FCFA";
 const shortDate = value => value ? new Date(value + "T12:00:00").toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : "—";
@@ -94,7 +95,7 @@ function Icon({ name, size = 20 }) {
 
 function App() {
   const [data, setData] = useState(() => loadData());
-  const [setupMode, setSetupMode] = useState(() => !loadData());
+  const [setupMode, setSetupMode] = useState(() => localStorage.getItem("weli-onboarding-version") !== ONBOARDING_VERSION);
   const [activeTab, setActiveTab] = useState("today");
   const [page, setPage] = useState("");
   const [modal, setModal] = useState("");
@@ -221,7 +222,7 @@ function App() {
   const activeAppointment = data?.appointments.find(a => a.id === editingId);
 
   if (showSplash) return <div className="splash-screen" role="status" aria-label="Ouverture de WELI"><div className="splash-content"><img src="/images/logo/Logo WELI _ investir ensemble2.png" alt="Logo WELI" className="splash-logo"/><span>Votre activité, mieux organisée.</span><div className="splash-loader"><i/></div></div><small className="splash-footer">GESTION SIMPLE · AU QUOTIDIEN</small></div>;
-  if (setupMode) return <ModeSetup onChoose={(mode, businessName, managerName, phone) => { const initial = makeDemoData(mode); initial.businessName = businessName || "Mon activité"; initial.managerName = managerName || ""; initial.businessPhone = phone || ""; setData(initial); localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); setSetupMode(false); }} />;
+  if (setupMode) return <ModeSetup onChoose={(mode, businessName, managerName, phone) => { const initial = data ? { ...data, mode, businessName: businessName || data.businessName || "Mon activité", managerName: managerName || data.managerName || "", businessPhone: phone || data.businessPhone || "" } : { ...makeDemoData(mode), businessName: businessName || "Mon activité", managerName: managerName || "", businessPhone: phone || "" }; setData(initial); localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); localStorage.setItem("weli-onboarding-version", ONBOARDING_VERSION); setSetupMode(false); }} />;
   if (!data) return null;
 
   const mode = data.mode || "boutique";
@@ -323,10 +324,10 @@ function App() {
 
 function ModeSetup({ onChoose }) {
   const [step, setStep] = useState("welcome");
-  const [mode, setMode] = useState("boutique");
-  const [businessName, setBusinessName] = useState("");
-  const [managerName, setManagerName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [mode, setMode] = useState(() => loadData()?.mode || "boutique");
+  const [businessName, setBusinessName] = useState(() => loadData()?.businessName || "");
+  const [managerName, setManagerName] = useState(() => loadData()?.managerName || "");
+  const [phone, setPhone] = useState(() => loadData()?.businessPhone || "");
 
   const continueToDetails = () => setStep("details");
   const finish = event => {
