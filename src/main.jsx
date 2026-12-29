@@ -221,7 +221,7 @@ function App() {
   const activeAppointment = data?.appointments.find(a => a.id === editingId);
 
   if (showSplash) return <div className="splash-screen" role="status" aria-label="Ouverture de WELI"><div className="splash-content"><img src="/images/logo/Logo WELI _ investir ensemble2.png" alt="Logo WELI" className="splash-logo"/><span>Votre activité, mieux organisée.</span><div className="splash-loader"><i/></div></div><small className="splash-footer">GESTION SIMPLE · AU QUOTIDIEN</small></div>;
-  if (setupMode) return <ModeSetup onChoose={(mode, businessName) => { const initial = makeDemoData(mode); initial.businessName = businessName || "Mon activité"; setData(initial); localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); setSetupMode(false); }} />;
+  if (setupMode) return <ModeSetup onChoose={(mode, businessName, managerName, phone) => { const initial = makeDemoData(mode); initial.businessName = businessName || "Mon activité"; initial.managerName = managerName || ""; initial.businessPhone = phone || ""; setData(initial); localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); setSetupMode(false); }} />;
   if (!data) return null;
 
   const mode = data.mode || "boutique";
@@ -322,11 +322,60 @@ function App() {
 }
 
 function ModeSetup({ onChoose }) {
-  const [businessName, setBusinessName] = useState("Mon activité");
-  return <div className="setup-screen"><div className="setup-card"><div className="brand-mark large">W</div><div className="setup-kicker">VOTRE ACTIVITÉ, MIEUX ORGANISÉE</div><h1>Bienvenue sur <span>WELI</span></h1><p>Choisissez la façon dont vous travaillez. Vous pourrez changer de mode à tout moment.</p><label className="setup-name">Nom de votre activité<input value={businessName} onChange={e => setBusinessName(e.target.value)} placeholder="Ex. Boutique Awa"/></label><div className="mode-choices">
-    <button type="button" className="mode-choice" onClick={() => { onChoose("boutique", businessName.trim()); }}><span className="mode-icon green"><Icon name="stock" size={25}/></span><strong>Mode Boutique</strong><small>Suivez les dettes de vos clients, vos ventes et les produits en stock.</small><span className="choice-link">Choisir ce mode <Icon name="arrow" size={16}/></span></button>
-    <button type="button" className="mode-choice" onClick={() => { onChoose("rendezvous", businessName.trim()); }}><span className="mode-icon orange"><Icon name="calendar" size={25}/></span><strong>Mode Rendez-vous</strong><small>Organisez votre agenda, les acomptes et les rappels clients.</small><span className="choice-link">Choisir ce mode <Icon name="arrow" size={16}/></span></button>
-  </div><small className="setup-note">Des exemples sont déjà ajoutés pour vous permettre de découvrir l’application. Vos données restent enregistrées sur cet appareil.</small></div></div>;
+  const [step, setStep] = useState("welcome");
+  const [mode, setMode] = useState("boutique");
+  const [businessName, setBusinessName] = useState("");
+  const [managerName, setManagerName] = useState("");
+  const [phone, setPhone] = useState("");
+
+  const continueToDetails = () => setStep("details");
+  const finish = event => {
+    event.preventDefault();
+    if (!businessName.trim()) return;
+    onChoose(mode, businessName.trim(), managerName.trim(), phone.trim());
+  };
+
+  return <div className="setup-screen">
+    <div className="setup-card setup-wizard">
+      {step === "welcome" && <>
+        <div className="setup-welcome-mark"><span className="brand-mark large">W</span></div>
+        <div className="setup-kicker">VOTRE ACTIVITÉ, MIEUX ORGANISÉE</div>
+        <h1>Bienvenue dans <span>WELI</span></h1>
+        <p>Vos ventes, vos clients et vos rendez-vous au même endroit. Configurez votre espace en quelques instants.</p>
+        <div className="setup-benefits">
+          <div><span className="mode-icon green"><Icon name="receipt" size={21}/></span><strong>Gardez le contrôle</strong><small>Retrouvez facilement les informations importantes de votre activité.</small></div>
+          <div><span className="mode-icon orange"><Icon name="clock" size={21}/></span><strong>Gagnez du temps</strong><small>Enregistrez une vente ou un rendez-vous en quelques gestes.</small></div>
+        </div>
+        <button type="button" className="primary-button setup-continue full" onClick={() => setStep("mode")}>Commencer <Icon name="arrow" size={17}/></button>
+      </>}
+
+      {step === "mode" && <>
+        <button type="button" className="setup-back" onClick={() => setStep("welcome")}><Icon name="back" size={16}/> Retour</button>
+        <div className="setup-kicker">ÉTAPE 1 SUR 2</div>
+        <h1>Comment travaillez-vous ?</h1>
+        <p>Choisissez votre espace principal. Vous pourrez changer de mode plus tard dans les réglages.</p>
+        <div className="mode-choices">
+          <button type="button" className={`mode-choice ${mode === "boutique" ? "mode-choice-selected" : ""}`} onClick={() => setMode("boutique")}><span className="mode-icon green"><Icon name="stock" size={25}/></span><strong>Ma boutique</strong><small>Ventes, dettes des clients et produits en stock.</small><span className="choice-link">{mode === "boutique" ? "Mode sélectionné" : "Choisir ce mode"} <Icon name={mode === "boutique" ? "check" : "arrow"} size={16}/></span></button>
+          <button type="button" className={`mode-choice ${mode === "rendezvous" ? "mode-choice-selected" : ""}`} onClick={() => setMode("rendezvous")}><span className="mode-icon orange"><Icon name="calendar" size={25}/></span><strong>Mes rendez-vous</strong><small>Agenda, prestations, acomptes et rappels clients.</small><span className="choice-link">{mode === "rendezvous" ? "Mode sélectionné" : "Choisir ce mode"} <Icon name={mode === "rendezvous" ? "check" : "arrow"} size={16}/></span></button>
+        </div>
+        <button type="button" className="primary-button setup-continue full" onClick={continueToDetails}>Continuer <Icon name="arrow" size={17}/></button>
+      </>}
+
+      {step === "details" && <>
+        <button type="button" className="setup-back" onClick={() => setStep("mode")}><Icon name="back" size={16}/> Retour</button>
+        <div className="setup-kicker">ÉTAPE 2 SUR 2</div>
+        <h1>Votre activité</h1>
+        <p>Ces informations serviront à personnaliser votre espace WELI. Le téléphone est facultatif.</p>
+        <form className="setup-details-form" onSubmit={finish}>
+          <label className="setup-name">Nom de l’activité<input autoFocus value={businessName} onChange={e => setBusinessName(e.target.value)} placeholder="Ex. Boutique Awa" required/></label>
+          <label className="setup-name">Votre nom <small>(facultatif)</small><input value={managerName} onChange={e => setManagerName(e.target.value)} placeholder="Ex. Awa Koné"/></label>
+          <label className="setup-name">Téléphone <small>(facultatif)</small><input type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="Ex. 0700000000"/></label>
+          <button type="submit" className="primary-button setup-continue full" disabled={!businessName.trim()}>Accéder à mon espace <Icon name="arrow" size={17}/></button>
+        </form>
+      </>}
+      <small className="setup-note">Vos exemples de démonstration seront disponibles pour découvrir WELI. Vos données restent enregistrées sur cet appareil.</small>
+    </div>
+  </div>;
 }
 
 function PageHeading({ eyebrow, title, description, action, actionLabel }) {
