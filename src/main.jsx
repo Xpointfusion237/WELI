@@ -17,6 +17,7 @@ const phoneForWhatsApp = value => {
 };
 const whatsappLink = (phone, message) => "https://wa.me/" + phoneForWhatsApp(phone) + "?text=" + encodeURIComponent(message);
 
+// Données de démonstration ivoiriennes chargées lors de la première utilisation.
 function makeDemoData(mode = "boutique") {
   const day = new Date();
   const date = offset => { const d = new Date(day); d.setDate(d.getDate() + offset); return d.toISOString().slice(0, 10); };
@@ -55,6 +56,7 @@ function makeDemoData(mode = "boutique") {
   };
 }
 
+// Les informations sont conservées dans le navigateur pour survivre aux rechargements.
 function loadData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -128,8 +130,9 @@ function App() {
   const dueToday = useMemo(() => data ? data.debts.filter(d => d.dueDate === TODAY && balanceDebt(d) > 0).reduce((sum, d) => sum + balanceDebt(d), 0) : 0, [data]);
   const lowStock = useMemo(() => data ? data.products.filter(p => Number(p.quantity) <= Number(p.threshold)) : [], [data]);
   const todaysAppointments = useMemo(() => data ? data.appointments.filter(a => a.date === TODAY).sort((a,b) => a.time.localeCompare(b.time)) : [], [data]);
-  const upcomingAppointments = useMemo(() => data ? data.appointments.filter(a => a.date >= TODAY && a.status !== "cancelled" && a.status !== "absent").sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time)) : [], [data]);
+  const upcomingAppointments = useMemo(() => data ? data.appointments.filter(a => a.date >= TODAY && a.status === "confirmed").sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time)) : [], [data]);
 
+  // Gestion des dettes et des règlements reçus.
   const saveDebt = event => {
     event.preventDefault();
     const amount = Number(form.amount);
@@ -165,6 +168,7 @@ function App() {
     patch("products", data.products.map(p => p.id === product.id ? { ...p, quantity: next } : p));
   };
 
+  // Une vente diminue le stock ; une vente à crédit crée automatiquement une dette.
   const saveSale = event => {
     event.preventDefault();
     const product = data.products.find(p => p.id === form.productId);
@@ -183,6 +187,7 @@ function App() {
     closeModal(); notify(form.paymentType === "credit" ? "Vente à crédit enregistrée et dette créée." : "Vente enregistrée. Stock mis à jour.");
   };
 
+  // Gestion des rendez-vous, des acomptes et des statuts.
   const saveAppointment = event => {
     event.preventDefault();
     const price = Number(form.price);
@@ -333,6 +338,7 @@ function Modal({ title, onClose, children }) {
   return <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}><section className="modal-panel" role="dialog" aria-modal="true" aria-label={title}><div className="modal-header"><h2>{title}</h2><button type="button" className="icon-button" onClick={onClose} aria-label="Fermer"><Icon name="close"/></button></div>{children}</section></div>;
 }
 
+// Écrans du mode Boutique.
 function BoutiqueToday({ data, todaySales, debtTotal, dueToday, lowStock, debts, onAddDebt, onSale, onDebts, onStock, onPay }) {
   const due = debts.filter(d => d.dueDate === TODAY && Number(d.amount) > Number(d.paid || 0));
   return <><div className="welcome-line"><div><span className="eyebrow">VOTRE JOURNÉE</span><h1>Bonjour, voici votre activité.</h1><p>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</p></div><span className="today-dot"><i/>En cours</span></div>
@@ -354,6 +360,7 @@ function DebtsView({ debts, search, setSearch, remaining, onAdd, onPay, onPartia
 function StockView({ products, onAdjust, onAdd, onEdit, onSale }) {
   return <><PageHeading eyebrow="MES PRODUITS" title="Mon stock" description="Voyez ce qu’il vous reste avant de vendre." action={onAdd} actionLabel="Ajouter un produit"/><div className="stock-summary"><strong>{products.length}</strong><span>produits suivis</span><b>{products.filter(p => p.quantity <= p.threshold).length} à recommander</b></div><div className="stock-list">{products.map(p => <article className={"stock-row " + (p.quantity <= p.threshold ? "low" : "")} key={p.id}><div className="stock-product-icon"><Icon name="stock"/></div><div className="stock-info"><strong>{p.name}</strong><small>{money(p.price)} · alerte à {p.threshold}</small><span className={p.quantity <= p.threshold ? "stock-warning" : "stock-ok"}>{p.quantity <= p.threshold ? "Stock faible" : "Disponible"}</span></div><div className="stock-counter"><button type="button" onClick={() => onAdjust(p,-1)} disabled={p.quantity <= 0} aria-label="Retirer une unité">−</button><strong>{p.quantity}</strong><button type="button" onClick={() => onAdjust(p,1)} aria-label="Ajouter une unité">+</button></div><button type="button" className="edit-product" onClick={() => onEdit(p)}>Modifier</button></article>) }{!products.length && <EmptyState title="Aucun produit enregistré" text="Ajoutez vos premiers produits pour suivre les quantités." action={onAdd} actionLabel="Ajouter un produit"/>}</div><button type="button" className="secondary-button full stock-sale-button" onClick={onSale}>Enregistrer une vente <Icon name="arrow" size={17}/></button></>;
 }
+// Écrans et éléments du mode Rendez-vous.
 function AppointmentCard({ appointment, onStatus, onDeposit, onReminder, remaining }) {
   const statusLabels = { confirmed: "Confirmé", completed: "Terminé", absent: "Absent", cancelled: "Annulé" };
   return <article className="appointment-card"><div className="appointment-time"><strong>{appointment.time}</strong><small>{shortDate(appointment.date)}</small></div><div className="appointment-details"><strong>{appointment.customerName}</strong><span>{appointment.service}</span><small>{money(appointment.price)} · acompte {money(appointment.deposit)}</small><div className="appointment-balance">Reste à payer <b>{money(remaining(appointment))}</b></div></div><div className="appointment-controls"><span className={"status-chip " + appointment.status}>{statusLabels[appointment.status] || "Confirmé"}</span><div className="appointment-buttons">{appointment.phone && <button type="button" onClick={() => onReminder(appointment)} aria-label="Rappel WhatsApp"><Icon name="whatsapp" size={17}/></button>}<button type="button" onClick={() => onDeposit(appointment)} disabled={remaining(appointment) <= 0} aria-label="Ajouter un acompte">+ Acompte</button><select aria-label="Changer le statut" value={appointment.status} onChange={e => onStatus(appointment,e.target.value)}><option value="confirmed">Confirmé</option><option value="completed">Terminé</option><option value="absent">Absent</option><option value="cancelled">Annulé</option></select></div></div></article>;
@@ -367,6 +374,7 @@ function AgendaView({ appointments, upcoming, onAdd, onStatus, onDeposit, onRemi
   const list = filter === "upcoming" ? upcoming : appointments.filter(a => a.status === filter).sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
   return <><PageHeading eyebrow="ORGANISATION" title="Mon agenda" description="Tous vos rendez-vous, classés par date et par heure." action={onAdd} actionLabel="Nouveau rendez-vous"/><div className="filter-pills"><button className={filter === "upcoming" ? "selected" : ""} onClick={() => setFilter("upcoming")}>À venir</button>{["confirmed","completed","absent","cancelled"].map(s => <button key={s} className={filter === s ? "selected" : ""} onClick={() => setFilter(s)}>{{ confirmed: "Confirmés", completed: "Terminés", absent: "Absents", cancelled: "Annulés" }[s]}</button>)}</div><div className="agenda-list">{list.map(a => <AppointmentCard key={a.id} appointment={a} onStatus={onStatus} onDeposit={onDeposit} onReminder={onReminder} remaining={remaining}/>) }{!list.length && <EmptyState title="Aucun rendez-vous ici" text="Les rendez-vous ajoutés apparaîtront dans cette liste." action={onAdd} actionLabel="Ajouter un rendez-vous"/>}</div>{onBack && <button type="button" className="text-button back-link" onClick={onBack}><Icon name="back" size={16}/> Retour</button>}</>;
 }
+// Carnet commun aux deux modes.
 function ClientsView({ customers, debts, appointments, search, setSearch, onAdd, onBack }) {
   const list = customers.filter(c => [c.name,c.phone].join(" ").toLowerCase().includes(search.toLowerCase()));
   const debtFor = customer => debts.filter(d => d.customerId === customer.id && d.amount > d.paid).reduce((sum,d) => sum + d.amount - d.paid, 0);
@@ -383,6 +391,7 @@ function SalePage({ products, onSave, onBack }) {
 function SalesView({ sales, onBack }) {
   return <><PageHeading eyebrow="HISTORIQUE" title="Mes ventes" description="Toutes les ventes enregistrées, du plus récent au plus ancien."/><div className="list-card">{sales.slice().sort((a,b) => b.createdAt.localeCompare(a.createdAt)).map(s => <article className="sale-row" key={s.id}><div className="stock-product-icon"><Icon name="receipt"/></div><div><strong>{s.productName}</strong><small>{s.quantity} × {money(s.unitPrice)} · {shortDate(s.date)}</small></div><div className="sale-row-total"><strong>{money(s.total)}</strong><small className={s.paymentType === "credit" ? "text-orange" : "text-green"}>{s.paymentType === "credit" ? "À crédit" : "Payé"}</small></div></article>)}{!sales.length && <EmptyState title="Aucune vente enregistrée" text="Vos prochaines ventes apparaîtront ici."/>}</div><button type="button" className="text-button back-link" onClick={onBack}><Icon name="back" size={16}/> Retour</button></>;
 }
+// Historique commun des paiements réellement saisis.
 function PaymentsView({ payments, onBack }) {
   return <><PageHeading eyebrow="ENCAISSEMENTS" title="Paiements reçus" description="Les règlements des dettes et les acomptes de rendez-vous."/><div className="list-card">{payments.slice().sort((a,b) => b.createdAt.localeCompare(a.createdAt)).map(p => <article className="sale-row" key={p.id}><div className="stock-product-icon"><Icon name="cash"/></div><div><strong>{p.customerName}</strong><small>{p.kind === "debt" ? "Règlement d’une dette" : "Acompte rendez-vous"} · {shortDate(p.date)}</small></div><div className="sale-row-total"><strong>{money(p.amount)}</strong><small className="text-green">Reçu</small></div></article>)}{!payments.length && <EmptyState title="Aucun paiement enregistré" text="Les paiements reçus seront conservés dans cette liste."/>}</div><button className="text-button back-link" onClick={onBack}><Icon name="back" size={16}/> Retour</button></>;
 }
