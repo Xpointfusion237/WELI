@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
-const STORAGE_KEY = "weli-pro-data-v1";
+const STORAGE_KEY = "weli-pro-data-v1"; // Conservé pour retrouver les données déjà enregistrées.
 const TODAY = new Date().toISOString().slice(0, 10);
 const money = value => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Number(value || 0)) + " FCFA";
 const shortDate = value => value ? new Date(value + "T12:00:00").toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : "—";
@@ -64,7 +64,7 @@ function loadData() {
       const parsed = JSON.parse(saved);
       if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.debts) && Array.isArray(parsed.appointments)) return parsed;
     }
-  } catch (error) { console.error("Lecture des données WELI Pro impossible", error); }
+  } catch (error) { console.error("Lecture des données WELI impossible", error); }
   return null;
 }
 
@@ -241,8 +241,8 @@ function App() {
 
   return <div className="app-shell">
     <header className="topbar">
-      <button className="brand-button" type="button" onClick={() => { setPage(""); setActiveTab("today"); }} aria-label="Accueil WELI Pro">
-        <span className="brand-mark">W</span><span className="brand-copy"><strong>WELI<span>Pro</span></strong><small>{data.businessName || "Mon activité"}</small></span>
+      <button className="brand-button" type="button" onClick={() => { setPage(""); setActiveTab("today"); }} aria-label="Accueil WELI">
+        <span className="brand-mark">W</span><span className="brand-copy"><strong>WELI</strong><small>{data.businessName || "Mon activité"}</small></span>
       </button>
       <div className="topbar-right"><span className="mode-pill">{mode === "boutique" ? "Mode Boutique" : "Mode Rendez-vous"}</span><button className="icon-button" type="button" onClick={() => switchPage("settings")} aria-label="Réglages"><Icon name="settings"/></button></div>
     </header>
@@ -267,7 +267,7 @@ function App() {
 
     {!page && <nav className="bottom-nav" aria-label="Navigation principale">{navItems.map(item => <button type="button" key={item.id} className={activeTab === item.id ? "active" : ""} onClick={() => setActiveTab(item.id)}><Icon name={item.icon}/><span>{item.label}</span></button>)}</nav>}
 
-    {modal && <Modal title={({ debt: "Nouvelle dette", payment: "Enregistrer un paiement", product: editingId ? "Modifier le produit" : "Ajouter un produit", sale: "Vente rapide", appointment: editingId ? "Modifier le rendez-vous" : "Nouveau rendez-vous", deposit: "Ajouter un acompte", customer: "Nouveau client" })[modal] || "WELI Pro"} onClose={closeModal}>
+    {modal && <Modal title={({ debt: "Nouvelle dette", payment: "Enregistrer un paiement", product: editingId ? "Modifier le produit" : "Ajouter un produit", sale: "Vente rapide", appointment: editingId ? "Modifier le rendez-vous" : "Nouveau rendez-vous", deposit: "Ajouter un acompte", customer: "Nouveau client" })[modal] || "WELI"} onClose={closeModal}>
       {modal === "debt" && <form className="form-stack" onSubmit={saveDebt}>
         <Field label="Nom du client"><input autoFocus required value={form.name || ""} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Ex. Awa Koné"/></Field>
         <Field label="Téléphone WhatsApp"><input inputMode="tel" value={form.phone || ""} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="07 00 00 00 00"/></Field>
@@ -320,7 +320,7 @@ function App() {
 
 function ModeSetup({ onChoose }) {
   const [businessName, setBusinessName] = useState("Mon activité");
-  return <div className="setup-screen"><div className="setup-card"><div className="brand-mark large">W</div><div className="setup-kicker">VOTRE ACTIVITÉ, MIEUX ORGANISÉE</div><h1>Bienvenue sur <span>WELI Pro</span></h1><p>Choisissez la façon dont vous travaillez. Vous pourrez changer de mode à tout moment.</p><label className="setup-name">Nom de votre activité<input value={businessName} onChange={e => setBusinessName(e.target.value)} placeholder="Ex. Boutique Awa"/></label><div className="mode-choices">
+  return <div className="setup-screen"><div className="setup-card"><div className="brand-mark large">W</div><div className="setup-kicker">VOTRE ACTIVITÉ, MIEUX ORGANISÉE</div><h1>Bienvenue sur <span>WELI</span></h1><p>Choisissez la façon dont vous travaillez. Vous pourrez changer de mode à tout moment.</p><label className="setup-name">Nom de votre activité<input value={businessName} onChange={e => setBusinessName(e.target.value)} placeholder="Ex. Boutique Awa"/></label><div className="mode-choices">
     <button type="button" className="mode-choice" onClick={() => { onChoose("boutique", businessName.trim()); }}><span className="mode-icon green"><Icon name="stock" size={25}/></span><strong>Mode Boutique</strong><small>Suivez les dettes de vos clients, vos ventes et les produits en stock.</small><span className="choice-link">Choisir ce mode <Icon name="arrow" size={16}/></span></button>
     <button type="button" className="mode-choice" onClick={() => { onChoose("rendezvous", businessName.trim()); }}><span className="mode-icon orange"><Icon name="calendar" size={25}/></span><strong>Mode Rendez-vous</strong><small>Organisez votre agenda, les acomptes et les rappels clients.</small><span className="choice-link">Choisir ce mode <Icon name="arrow" size={16}/></span></button>
   </div><small className="setup-note">Des exemples sont déjà ajoutés pour vous permettre de découvrir l’application. Vos données restent enregistrées sur cet appareil.</small></div></div>;
@@ -397,7 +397,7 @@ function PaymentsView({ payments, onBack }) {
 }
 function SettingsView({ data, onMode, onName, onReset, onBack }) {
   const [name, setName] = useState(data.businessName || "");
-  return <><PageHeading eyebrow="PERSONNALISATION" title="Réglages" description="Adaptez WELI Pro à votre activité."/><div className="settings-card"><h2>Nom de votre activité</h2><form className="settings-name-form" onSubmit={e => { e.preventDefault(); onName(name.trim()); }}><input value={name} onChange={e => setName(e.target.value)} placeholder="Nom de l’activité"/><button type="submit" className="primary-button">Enregistrer</button></form></div><div className="settings-card"><h2>Mode de fonctionnement</h2><p>Vous pouvez changer de mode à tout moment. Vos données restent conservées.</p><div className="mode-switch"><button type="button" className={data.mode === "boutique" ? "selected" : ""} onClick={() => onMode("boutique")}><Icon name="stock"/> Boutique</button><button type="button" className={data.mode === "rendezvous" ? "selected" : ""} onClick={() => onMode("rendezvous")}><Icon name="calendar"/> Rendez-vous</button></div></div><div className="settings-card"><h2>Vos données</h2><p>Les données de cette version sont enregistrées dans le navigateur de cet appareil. Elles ne sont pas encore synchronisées entre plusieurs appareils.</p><button type="button" className="secondary-button" onClick={() => { if (window.confirm("Remplacer vos données actuelles par les exemples de démonstration ?")) onReset(); }}>Réinitialiser les exemples</button></div><button type="button" className="text-button back-link" onClick={onBack}><Icon name="back" size={16}/> Retour</button></>;
+  return <><PageHeading eyebrow="PERSONNALISATION" title="Réglages" description="Adaptez WELI à votre activité."/><div className="settings-card"><h2>Nom de votre activité</h2><form className="settings-name-form" onSubmit={e => { e.preventDefault(); onName(name.trim()); }}><input value={name} onChange={e => setName(e.target.value)} placeholder="Nom de l’activité"/><button type="submit" className="primary-button">Enregistrer</button></form></div><div className="settings-card"><h2>Mode de fonctionnement</h2><p>Vous pouvez changer de mode à tout moment. Vos données restent conservées.</p><div className="mode-switch"><button type="button" className={data.mode === "boutique" ? "selected" : ""} onClick={() => onMode("boutique")}><Icon name="stock"/> Boutique</button><button type="button" className={data.mode === "rendezvous" ? "selected" : ""} onClick={() => onMode("rendezvous")}><Icon name="calendar"/> Rendez-vous</button></div></div><div className="settings-card"><h2>Vos données</h2><p>Les données de cette version sont enregistrées dans le navigateur de cet appareil. Elles ne sont pas encore synchronisées entre plusieurs appareils.</p><button type="button" className="secondary-button" onClick={() => { if (window.confirm("Remplacer vos données actuelles par les exemples de démonstration ?")) onReset(); }}>Réinitialiser les exemples</button></div><button type="button" className="text-button back-link" onClick={onBack}><Icon name="back" size={16}/> Retour</button></>;
 }
 function EmptyState({ title, text, action, actionLabel }) {
   return <div className="empty-state"><span className="empty-icon"><Icon name="receipt" size={23}/></span><strong>{title}</strong><p>{text}</p>{action && <button type="button" className="secondary-button" onClick={action}>{actionLabel || "Ajouter"}</button>}</div>;
