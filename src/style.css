@@ -35,3 +35,27 @@
 @keyframes splash-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes splash-appear{from{opacity:.6}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.splash-content,.splash-screen{animation:none}.splash-loader i{animation:none;width:100%}}
+
+
+/* Parcours de première ouverture WELI */
+.setup-wizard{max-width:680px}
+.setup-welcome-mark{display:flex;align-items:center;min-height:54px}
+.setup-benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.setup-benefits>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.setup-benefits strong{font-size:12px;color:var(--navy)}
+.setup-benefits small{font-size:10px;line-height:1.5;color:var(--muted)}
+.setup-continue{min-height:49px;margin-top:18px;font-size:13px}
+.setup-continue:disabled{opacity:.45;cursor:not-allowed}
+.setup-back{display:inline-flex;align-items:center;gap:6px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700}
+.mode-choice-selected{border:2px solid var(--green);background:#f8fcf9;padding:17px}
+.setup-details-form{display:flex;flex-direction:column;gap:3px;margin-top:20px}
+.setup-name small{display:inline;color:var(--muted);font-weight:500}
+.setup-name input:focus{outline:2px solid #b8d4c1;border-color:var(--green)}
+@media(max-width:560px){
+  .setup-benefits{grid-template-columns:1fr;gap:9px;margin:18px 0}
+  .setup-benefits>div{display:grid;grid-template-columns:42px 1fr;column-gap:10px;align-items:center;padding:12px}
+  .setup-benefits .mode-icon{grid-row:span 2;margin:0}
+  .setup-benefits small{grid-column:2}
+  .setup-continue{margin-top:14px}
+  .mode-choice-selected{padding:14px}
+}
