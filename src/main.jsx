@@ -1,9 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import AuthScreen from "./AuthScreen.jsx";
+import { supabase } from "./lib/supabase.js";
 
 const STORAGE_KEY = "weli-pro-data-v1"; // Conservé pour retrouver les données déjà enregistrées.
 const ONBOARDING_VERSION = "2";
+const LOCAL_OWNER_KEY = "weli-local-data-owner-v1";
+const CLOUD_TABLE = "weli_business_data";
 const TODAY = new Date().toISOString().slice(0, 10);
 const money = value => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Number(value || 0)) + " FCFA";
 const shortDate = value => value ? new Date(value + "T12:00:00").toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : "—";
@@ -106,8 +110,94 @@ function App() {
   const [form, setForm] = useState({});
   const [busy, setBusy] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
+  const [authSession, setAuthSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [cloudReady, setCloudReady] = useState(false);
+  const [cloudError, setCloudError] = useState("");
+  const [syncState, setSyncState] = useState("saved");
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [syncAttempt, setSyncAttempt] = useState(0);
 
   useEffect(() => { if (data) localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }, [data]);
+
+  // Session persistante : l’utilisateur reste connecté après fermeture du navigateur.
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data: sessionData, error }) => {
+      if (!active) return;
+      if (error) setCloudError(error.message);
+      setAuthSession(sessionData?.session || null);
+      setAuthLoading(false);
+    });
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      setAuthSession(session || null);
+      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
+      if (event === "SIGNED_OUT") setRecoveryMode(false);
+      setAuthLoading(false);
+    });
+    return () => { active = false; authListener.subscription.unsubscribe(); };
+  }, []);
+
+  // Chargement des données privées du compte. Les anciennes données locales ne sont
+  // importées qu’une seule fois et jamais transférées vers le compte d’une autre personne.
+  useEffect(() => {
+    if (!authSession?.user?.id) {
+      setCloudReady(false);
+      setCloudError("");
+      setData(loadData());
+      return;
+    }
+    let cancelled = false;
+    const userId = authSession.user.id;
+    setCloudReady(false);
+    setCloudError("");
+    (async () => {
+      const { data: remote, error } = await supabase.from(CLOUD_TABLE)
+        .select("payload").eq("user_id", userId).maybeSingle();
+      if (error) throw error;
+      let nextData = remote?.payload || null;
+      if (!nextData) {
+        const localOwner = localStorage.getItem(LOCAL_OWNER_KEY);
+        const localData = (!localOwner || localOwner === userId) ? loadData() : null;
+        nextData = localData;
+        if (nextData) {
+          const { error: importError } = await supabase.from(CLOUD_TABLE).upsert({
+            user_id: userId, payload: nextData, updated_at: new Date().toISOString()
+          }, { onConflict: "user_id" });
+          if (importError) throw importError;
+        }
+      }
+      if (cancelled) return;
+      if (nextData) localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
+      else localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(LOCAL_OWNER_KEY, userId);
+      setData(nextData);
+      setCloudReady(true);
+      setSyncState("saved");
+    })().catch(error => {
+      if (cancelled) return;
+      setCloudError(error?.message || "Impossible de charger les données du compte.");
+      setCloudReady(false);
+    });
+    return () => { cancelled = true; };
+  }, [authSession?.user?.id, syncAttempt]);
+
+  // Chaque modification est enregistrée sur Supabase avec un court délai anti-rafale.
+  useEffect(() => {
+    if (!authSession?.user?.id || !cloudReady || !data) return;
+    let cancelled = false;
+    setSyncState("saving");
+    const timer = window.setTimeout(async () => {
+      const { error } = await supabase.from(CLOUD_TABLE).upsert({
+        user_id: authSession.user.id, payload: data, updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (cancelled) return;
+      if (error) setSyncState("error");
+      else setSyncState("saved");
+    }, 650);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [data, authSession?.user?.id, cloudReady]);
   useEffect(() => { const timer = window.setTimeout(() => setShowSplash(false), 1700); return () => window.clearTimeout(timer); }, []);
   useEffect(() => { if (toast) { const timer = setTimeout(() => setToast(""), 2800); return () => clearTimeout(timer); } }, [toast]);
 
@@ -222,6 +312,10 @@ function App() {
   const activeAppointment = data?.appointments.find(a => a.id === editingId);
 
   if (showSplash) return <div className="splash-screen" role="status" aria-label="Ouverture de WELI"><div className="splash-content"><img src="/images/logo/Logo WELI _ investir ensemble2.png" alt="Logo WELI" className="splash-logo"/><span>Votre activité, mieux organisée.</span><div className="splash-loader"><i/></div></div><small className="splash-footer">GESTION SIMPLE · AU QUOTIDIEN</small></div>;
+  if (authLoading) return <div className="auth-shell"><div className="auth-loading">Ouverture de votre espace WELI…</div></div>;
+  if (!authSession) return <AuthScreen />;
+  if (recoveryMode) return <AuthScreen recovery onRecoveryDone={() => setRecoveryMode(false)} />;
+  if (!cloudReady) return <main className="auth-shell"><section className="auth-card"><div className="auth-brand"><span className="brand-mark">W</span><span>WELI</span></div><h1>{cloudError ? "Synchronisation impossible" : "Chargement de votre espace"}</h1><p className="auth-intro">{cloudError || "Récupération sécurisée de vos données…"}</p>{cloudError && <button className="primary-button full" type="button" onClick={() => setSyncAttempt(value => value + 1)}>Réessayer</button>}</section></main>;
   if (setupMode) return <ModeSetup onChoose={(mode, businessName, managerName, phone) => { const initial = data ? { ...data, mode, businessName: businessName || data.businessName || "Mon activité", managerName: managerName || data.managerName || "", businessPhone: phone || data.businessPhone || "" } : { ...makeDemoData(mode), businessName: businessName || "Mon activité", managerName: managerName || "", businessPhone: phone || "" }; setData(initial); localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); localStorage.setItem("weli-onboarding-version", ONBOARDING_VERSION); setSetupMode(false); }} />;
   if (!data) return null;
 
@@ -248,7 +342,7 @@ function App() {
       <button className="brand-button" type="button" onClick={() => { setPage(""); setActiveTab("today"); }} aria-label="Accueil WELI">
         <span className="brand-mark">W</span><span className="brand-copy"><strong>WELI</strong><small>{data.businessName || "Mon activité"}</small></span>
       </button>
-      <div className="topbar-right"><span className="mode-pill">{mode === "boutique" ? "Mode Boutique" : "Mode Rendez-vous"}</span><button className="icon-button" type="button" onClick={() => switchPage("settings")} aria-label="Réglages"><Icon name="settings"/></button></div>
+      <div className="topbar-right"><span className="sync-indicator">{syncState === "saving" ? "Sauvegarde…" : syncState === "error" ? "Non synchronisé" : "Synchronisé"}</span><span className="mode-pill">{mode === "boutique" ? "Mode Boutique" : "Mode Rendez-vous"}</span><button className="icon-button" type="button" onClick={() => switchPage("settings")} aria-label="Réglages"><Icon name="settings"/></button><button className="logout-button" type="button" onClick={async () => { const { error } = await supabase.auth.signOut(); if (error) notify("Déconnexion impossible : " + error.message); }}>Déconnexion</button></div>
     </header>
 
     <main className="main-content">
