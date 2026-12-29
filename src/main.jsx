@@ -340,7 +340,7 @@ function App() {
   return <div className="app-shell">
     <header className="topbar">
       <button className="brand-button" type="button" onClick={() => { setPage(""); setActiveTab("today"); }} aria-label="Accueil WELI">
-        <span className="brand-mark">W</span><span className="brand-copy"><strong>WELI</strong><small>{data.businessName || "Mon activité"}</small></span>
+        <img className="brand-app-icon" src="/images/icons/apple-touch-icon.png" alt="" /><span className="brand-copy"><img className="brand-logo" src="/images/logo/Logo WELI _ investir ensemble2.png" alt="WELI"/><small>{data.businessName || "Mon activité"}</small></span>
       </button>
       <div className="topbar-right"><span className="sync-indicator">{syncState === "saving" ? "Sauvegarde…" : syncState === "error" ? "Non synchronisé" : "Synchronisé"}</span><span className="mode-pill">{mode === "boutique" ? "Mode Boutique" : "Mode Rendez-vous"}</span><button className="icon-button" type="button" onClick={() => switchPage("settings")} aria-label="Réglages"><Icon name="settings"/></button><button className="logout-button" type="button" onClick={async () => { const { error } = await supabase.auth.signOut(); if (error) notify("Déconnexion impossible : " + error.message); }}>Déconnexion</button></div>
     </header>
