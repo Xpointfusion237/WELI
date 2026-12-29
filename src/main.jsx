@@ -104,8 +104,10 @@ function App() {
   const [dateFilter, setDateFilter] = useState(TODAY);
   const [form, setForm] = useState({});
   const [busy, setBusy] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => { if (data) localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }, [data]);
+  useEffect(() => { const timer = window.setTimeout(() => setShowSplash(false), 1700); return () => window.clearTimeout(timer); }, []);
   useEffect(() => { if (toast) { const timer = setTimeout(() => setToast(""), 2800); return () => clearTimeout(timer); } }, [toast]);
 
   const patch = (key, value) => setData(current => ({ ...current, [key]: value }));
@@ -218,6 +220,7 @@ function App() {
   const activeDebt = data?.debts.find(d => d.id === editingId);
   const activeAppointment = data?.appointments.find(a => a.id === editingId);
 
+  if (showSplash) return <div className="splash-screen" role="status" aria-label="Ouverture de WELI"><div className="splash-content"><img src="/images/icons/apple-touch-icon.png" alt="Logo WELI" className="splash-logo"/><strong>WELI</strong><span>Votre activité, mieux organisée.</span><div className="splash-loader"><i/></div></div><small className="splash-footer">GESTION SIMPLE · AU QUOTIDIEN</small></div>;
   if (setupMode) return <ModeSetup onChoose={(mode, businessName) => { const initial = makeDemoData(mode); initial.businessName = businessName || "Mon activité"; setData(initial); localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); setSetupMode(false); }} />;
   if (!data) return null;
 
