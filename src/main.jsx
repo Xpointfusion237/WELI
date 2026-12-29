@@ -220,7 +220,7 @@ function App() {
   const activeDebt = data?.debts.find(d => d.id === editingId);
   const activeAppointment = data?.appointments.find(a => a.id === editingId);
 
-  if (showSplash) return <div className="splash-screen" role="status" aria-label="Ouverture de WELI"><div className="splash-content"><img src="/images/logo/Logo WELI _ investir ensemble2.png" alt="Logo WELI" className="splash-logo"/><strong>WELI</strong><span>Votre activité, mieux organisée.</span><div className="splash-loader"><i/></div></div><small className="splash-footer">GESTION SIMPLE · AU QUOTIDIEN</small></div>;
+  if (showSplash) return <div className="splash-screen" role="status" aria-label="Ouverture de WELI"><div className="splash-content"><img src="/images/logo/Logo WELI _ investir ensemble2.png" alt="Logo WELI" className="splash-logo"/><span>Votre activité, mieux organisée.</span><div className="splash-loader"><i/></div></div><small className="splash-footer">GESTION SIMPLE · AU QUOTIDIEN</small></div>;
   if (setupMode) return <ModeSetup onChoose={(mode, businessName) => { const initial = makeDemoData(mode); initial.businessName = businessName || "Mon activité"; setData(initial); localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); setSetupMode(false); }} />;
   if (!data) return null;
 
