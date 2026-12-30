@@ -183,6 +183,33 @@ function App() {
     return () => { cancelled = true; };
   }, [authSession?.user?.id, syncAttempt]);
 
+  // Synchronisation en direct : les changements faits sur un autre appareil
+  // apparaissent automatiquement sans recharger la page.
+  useEffect(() => {
+    const userId = authSession?.user?.id;
+    if (!userId || !cloudReady) return;
+    const applyRemoteChange = payload => {
+      const incoming = payload?.new?.payload;
+      if (!incoming || typeof incoming !== "object") return;
+      const current = loadData();
+      if (JSON.stringify(current) === JSON.stringify(incoming)) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(incoming));
+      setData(incoming);
+      setSyncState("saved");
+    };
+    const channel = supabase.channel("weli-business-sync-" + userId)
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: CLOUD_TABLE,
+        filter: "user_id=eq." + userId
+      }, applyRemoteChange)
+      .subscribe(status => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setSyncState("error");
+      });
+    return () => { supabase.removeChannel(channel); };
+  }, [authSession?.user?.id, cloudReady]);
+
   // Chaque modification est enregistrée sur Supabase avec un court délai anti-rafale.
   useEffect(() => {
     if (!authSession?.user?.id || !cloudReady || !data) return;
